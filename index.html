@@ -126,6 +126,9 @@ nav a:hover::after,nav a.active::after{transform:scaleX(1);transform-origin:left
 .proj:hover h3{color:var(--accent)}
 .proj .body p{margin:0 0 16px;color:var(--soft)}
 .proj .stack{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);margin:0}
+.ext{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:1px solid #3A3A40;transition:color .2s,border-color .2s}
+.ext:hover{color:var(--accent);border-color:var(--accent)}
+.ext svg{transition:transform .25s var(--ease)}.ext:hover svg{transform:translate(2px,-2px)}
 .proj .thumb{display:none;width:100%;aspect-ratio:16/9;border-radius:8px;margin-top:8px}
 #preview{position:fixed;left:0;top:0;width:340px;aspect-ratio:4/3;border-radius:10px;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .25s var(--ease);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 #preview.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
@@ -302,11 +305,12 @@ footer{margin-top:112px;padding-top:28px;border-top:1px solid var(--line);displa
 
     <!-- To add a project: copy one <article> block. data-img = its photo, data-cat = filter group -->
     <article class="proj reveal" data-cat="engineering venture" data-img="images/tech-aid.jpg">
-      <div class="meta"><p class="tag">FOUNDER</p><p class="when">2020 – 2024 · Kachin State</p></div>
+      <div class="meta"><p class="tag">FOUNDER</p><p class="when">2020 – 2024 · Myitkyina, Kachin State</p></div>
       <div class="body">
         <h3>Tech-Aid Engineering Consulting Group</h3>
         <p>Co-founded and ran an engineering consultancy delivering 40+ infrastructure projects, keeping work going through regional instability after 2021.</p>
         <p class="stack">Electrical · Networks · Project delivery</p>
+        <p style="margin:14px 0 0"><a class="ext" href="https://www.facebook.com/techaidecg/" target="_blank" rel="noopener">Tech-Aid on Facebook <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></p>
         <div class="ph thumb" data-label="images/tech-aid.jpg"><img src="images/tech-aid.jpg" alt="Tech-Aid project" onerror="this.remove()"></div>
       </div>
     </article>
