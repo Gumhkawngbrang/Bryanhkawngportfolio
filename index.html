@@ -60,7 +60,7 @@ nav a:hover::after,nav a.active::after{transform:scaleX(1);transform-origin:left
 /* hero */
 .hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 80px}
 .hero .wrap{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:56px}
-.hero-text{flex:999 1 560px;min-width:0}
+.hero-text{flex:999 1 520px;min-width:0}
 .hero h1{font-size:clamp(40px,4.8vw,68px);line-height:1.02;letter-spacing:-.02em}
 .hero h1 .line{display:block;overflow:hidden}
 .hero h1 .line span{display:inline-block;transform:translateY(105%);animation:rise 1s var(--ease) forwards}
@@ -73,19 +73,20 @@ nav a:hover::after,nav a.active::after{transform:scaleX(1);transform-origin:left
 .hero .ctas{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px}
 
 /* ===== PROFILE spec sheet ===== */
-.profile{position:relative;flex:1 1 320px;max-width:400px;margin:0;font-family:'IBM Plex Mono',monospace;transform-style:preserve-3d;transition:transform .2s ease-out}
+.profile{position:relative;flex:1 1 400px;max-width:480px;margin:0;font-family:'IBM Plex Mono',monospace;transform-style:preserve-3d;transition:transform .2s ease-out}
 .sheet-top{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.1em;color:var(--muted);padding:0 2px 10px}
 .frame{position:relative;padding:12px;border:1px solid var(--edge);background:rgba(13,22,32,.7)}
 .frame .ph{aspect-ratio:4/5;border:0;border-radius:0}
-.frame .ph img{filter:grayscale(.55) contrast(1.06) brightness(.95);transition:filter .6s,transform .7s var(--ease)}
-.profile:hover .frame .ph img{filter:none;transform:scale(1.03)}
+.frame .ph img{filter:contrast(1.04) saturate(1.05);transition:filter .6s,transform .7s var(--ease)}
+.frame{box-shadow:0 40px 80px -40px rgba(255,159,28,.25),0 0 0 1px rgba(255,159,28,.08)}
+.profile:hover .frame .ph img{filter:contrast(1.06) saturate(1.1);transform:scale(1.03)}
 .frame .c{position:absolute;width:18px;height:18px;border-color:var(--accent);border-style:solid;border-width:0;z-index:3;transition:all .35s var(--ease)}
 .c.tl{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}.c.tr{top:-1px;right:-1px;border-top-width:2px;border-right-width:2px}
 .c.bl{bottom:-1px;left:-1px;border-bottom-width:2px;border-left-width:2px}.c.br{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
 .profile:hover .c{width:30px;height:30px}
 .scan{position:absolute;left:12px;right:12px;top:12px;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0;z-index:2}
 .profile:hover .scan{animation:scan 1.8s var(--ease) 1}
-@keyframes scan{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(470px)}}
+@keyframes scan{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(560px)}}
 .dim-v{position:absolute;top:12px;bottom:12px;right:-30px;width:1px;background:var(--edge)}
 .dim-v::before,.dim-v::after{content:"";position:absolute;left:-5px;width:11px;height:1px;background:var(--edge)}
 .dim-v::before{top:0}.dim-v::after{bottom:0}
@@ -298,7 +299,7 @@ footer{margin-top:112px;padding-top:28px;border-top:1px solid var(--line);displa
       <div class="frame">
         <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
         <div class="ph" data-label="Upload images/profile.jpg">
-          <img src="images/profile.jpg" alt="Portrait of Bryan Hkawng" style="object-position:50% 18%" onerror="this.remove()">
+          <img src="images/profile.jpg" alt="Portrait of Bryan Hkawng" style="object-position:50% 30%" onerror="this.remove()">
         </div>
         <div class="scan" aria-hidden="true"></div>
         <div class="dim-v" aria-hidden="true"><span>ENGINEER · FOUNDER</span></div>
