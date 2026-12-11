@@ -8,202 +8,514 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--accent:#E5484D}
+/* ===== EDIT YOUR COLOURS HERE ===== */
+:root{
+  --accent:#E5484D;
+  --bg:#0E0E10; --bg2:#131316; --card:#17171A; --line:#26262B;
+  --text:#F2F0EC; --soft:#B9B6B0; --muted:#A3A09A;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#0E0E10}
-a{color:#F2F0EC}a:hover{color:#FF6B6F}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.12em;color:var(--accent);margin:0 0 16px}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:700;margin:0}
+h2{font-size:clamp(32px,4vw,44px);line-height:1.12}
+section{position:relative}
+
+/* progress bar */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(14,14,16,.85);backdrop-filter:blur(12px);border-color:var(--line)}
+.nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:18px 32px;max-width:1200px;margin:0 auto}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none;margin:0;padding:0;font-size:15px}
+nav a{position:relative;text-decoration:none;padding:10px 0;display:inline-block;color:var(--soft);transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;bottom:4px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+nav a:hover,nav a.active{color:var(--text)}
+nav a:hover::after,nav a.active::after{transform:scaleX(1);transform-origin:left}
+
+/* buttons */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:4px;font-weight:600;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:#0E0E10;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px -10px var(--accent)}
+.btn svg{transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:var(--text);border-color:#3A3A40}
+.btn.ghost:hover{border-color:var(--accent);box-shadow:none}
+
+/* photo slots: shows label until you upload the image */
+.ph{position:relative;overflow:hidden;background:#1C1C21;border:1px solid var(--line)}
+.ph::before{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#77746E;letter-spacing:.06em}
+.ph img{position:relative;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .5s}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 80px}
+.hero .wrap{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.hero-text{flex:999 1 560px;min-width:0}
+.hero h1{font-size:clamp(40px,4.8vw,68px);line-height:1.02;letter-spacing:-.02em}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(105%);animation:rise 1s var(--ease) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+.hero h1 .line:nth-child(3) span{animation-delay:.24s}
+.hero h1 em{font-style:normal;color:var(--accent)}
+@keyframes rise{to{transform:none}}
+.hero p.lead{margin:28px 0 0;max-width:620px;font-size:20px;color:var(--soft)}
+.hero .ctas{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px}
+.portrait{position:relative;flex:1 1 300px;max-width:380px;aspect-ratio:4/5;border-radius:12px;transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
+.portrait .ph{width:100%;height:100%;border-radius:12px}
+.portrait:hover .ph img{transform:scale(1.04)}
+.badge{position:absolute;left:-18px;bottom:28px;z-index:2;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;display:flex;align-items:center;gap:10px}
+.badge i{width:9px;height:9px;border-radius:50%;background:#3DD68C;box-shadow:0 0 0 0 #3DD68C;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2)}
+.track{display:flex;gap:48px;width:max-content;animation:scroll 40s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:500;color:#6E6B66;white-space:nowrap;transition:color .2s}
+.track span:hover{color:var(--accent)}
+.track b{color:var(--accent);font-weight:500}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{display:flex;flex-wrap:wrap;gap:32px;padding:64px 0}
+.stat{flex:1 1 220px}
+.stat .n{font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;line-height:1}
+.stat .l{color:var(--muted);font-size:15px;margin-top:8px}
+
+/* about + roles */
+.about{display:flex;flex-wrap:wrap;gap:48px;padding:80px 0 48px}
+.about > div:first-child{flex:1 1 300px}
+.about > div:last-child{flex:999 1 560px;min-width:0}
+.about p{color:var(--soft);margin:18px 0 0}
+.roles{display:flex;flex-wrap:wrap;gap:20px;padding-bottom:120px}
+.role{flex:1 1 320px;position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:32px;transition:transform .35s var(--ease),border-color .35s}
+.role::before{content:"";position:absolute;inset:auto -40% -60% auto;width:260px;height:260px;border-radius:50%;background:var(--accent);opacity:0;filter:blur(70px);transition:opacity .4s}
+.role:hover{transform:translateY(-8px);border-color:var(--accent)}
+.role:hover::before{opacity:.25}
+.role svg{transition:transform .5s var(--ease)}
+.role:hover svg{transform:rotate(-8deg) scale(1.15)}
+.role h3{margin:20px 0 10px;font-size:24px}
+.role p{margin:0;color:var(--muted);font-size:16px}
+.role .more{margin-top:18px;max-height:0;opacity:0;overflow:hidden;font-size:15px;color:var(--soft);transition:max-height .45s var(--ease),opacity .3s}
+.role:hover .more,.role:focus-within .more{max-height:200px;opacity:1}
+
+/* work list with floating preview */
+.work{background:var(--bg2);border-top:1px solid var(--line);padding:120px 0}
+.work h2{margin-bottom:48px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.filters button{font:500 14px Inter,sans-serif;color:var(--soft);background:transparent;border:1px solid #3A3A40;border-radius:999px;min-height:44px;padding:0 20px;cursor:pointer;transition:all .2s}
+.filters button:hover{border-color:var(--text);color:var(--text)}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#0E0E10}
+.proj{position:relative;display:flex;flex-wrap:wrap;gap:12px 48px;padding:36px 0;border-top:1px solid #2A2A30;cursor:default;transition:padding .35s var(--ease)}
+.proj::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.proj:hover::after{transform:scaleX(1)}
+.proj:hover{padding-left:20px}
+.proj.hide{display:none}
+.proj .meta{flex:1 1 220px}
+.proj .meta .tag{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+.proj .meta .when{margin:6px 0 0;font-size:14px;color:#8C8983}
+.proj .body{flex:999 1 560px;min-width:0}
+.proj h3{font-size:28px;margin-bottom:10px;transition:color .25s}
+.proj:hover h3{color:var(--accent)}
+.proj .body p{margin:0 0 16px;color:var(--soft)}
+.proj .stack{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);margin:0}
+.proj .thumb{display:none;width:100%;aspect-ratio:16/9;border-radius:8px;margin-top:8px}
+#preview{position:fixed;left:0;top:0;width:340px;aspect-ratio:4/3;border-radius:10px;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .25s var(--ease);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+#preview.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* gallery */
+.gallery{padding:120px 0}
+.gallery h2{margin-bottom:12px}
+.gallery .sub{color:var(--soft);margin:0 0 48px;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:14px}
+.grid figure{position:relative;overflow:hidden;margin:0;border-radius:10px;cursor:zoom-in}
+.grid figure.big{grid-column:span 2;grid-row:span 2}
+.grid figure.wide{grid-column:span 2}
+.grid figure .ph{width:100%;height:100%;border-radius:10px}
+.grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:15px;transform:translateY(100%);transition:transform .4s var(--ease);z-index:2}
+.grid figure:hover img{transform:scale(1.08)}
+.grid figure:hover figcaption,.grid figure:focus-visible figcaption{transform:none}
+.grid figure:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* lightbox */
+#lightbox{position:fixed;inset:0;z-index:80;background:rgba(8,8,10,.94);display:none;align-items:center;justify-content:center;padding:40px;flex-direction:column;gap:16px}
+#lightbox.open{display:flex}
+#lightbox img{max-height:80vh;max-width:90vw;border-radius:8px}
+#lightbox p{color:var(--soft);margin:0}
+#lightbox button{position:absolute;top:20px;right:24px;width:48px;height:48px;border-radius:50%;border:1px solid #3A3A40;background:transparent;color:var(--text);font-size:22px;cursor:pointer}
+
+/* skills */
+.skills{display:flex;flex-wrap:wrap;gap:48px;padding:120px 0;border-top:1px solid var(--line)}
+.skills > div:first-child{flex:1 1 300px}
+.skills .cols{flex:999 1 560px;min-width:0;display:flex;flex-wrap:wrap;gap:40px}
+.skills .col{flex:1 1 260px}
+.skills h3{font-family:Inter,sans-serif;font-size:16px;font-weight:600;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #3A3A40;border-radius:999px;padding:7px 14px;font-size:14px;color:var(--soft);transition:all .2s}
+.chip:hover{border-color:var(--accent);color:var(--text);transform:translateY(-2px)}
+.skills ul{list-style:none;margin:0;padding:0;color:var(--soft);font-size:16px}
+.skills li{padding:10px 0;border-bottom:1px solid var(--line)}
+
+/* contact */
+.contact{border-top:1px solid var(--line);padding:120px 0 60px}
+.contact h2{font-size:clamp(36px,5vw,64px);line-height:1.05;max-width:880px;margin-bottom:24px}
+.contact .ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+footer{margin-top:112px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:#8C8983}
+#top-btn{position:fixed;right:24px;bottom:24px;width:48px;height:48px;border-radius:50%;background:var(--card);border:1px solid #3A3A40;color:var(--text);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:45}
+#top-btn.show{opacity:1;pointer-events:auto}
+#top-btn:hover{border-color:var(--accent);transform:translateY(-3px)}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* phones & touch */
+@media (max-width:760px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}
+  .grid figure.big{grid-column:span 2}
+  .badge{left:12px}
+  .nav{padding:14px 20px}.wrap{padding:0 20px}
+}
+@media (hover:none){
+  .proj .thumb{display:block}
+  .grid figcaption{transform:none}
+  .role .more{max-height:200px;opacity:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 .line span{transform:none}
+}
 </style>
 </head>
 <body>
-<div style="background: #0E0E10; color: #F2F0EC; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; min-height: 100vh">
+<div id="progress"></div>
 
-<header style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
-<a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; text-decoration: none; letter-spacing: 0.02em">BRYAN BRANG<span style="color: var(--accent)">.</span></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px">
-<a href="#about" style="text-decoration: none; padding: 10px 0">About</a>
-<a href="#work" style="text-decoration: none; padding: 10px 0">Work</a>
-<a href="#skills" style="text-decoration: none; padding: 10px 0">Skills</a>
-<a href="#contact" style="text-decoration: none; padding: 10px 0">Contact</a>
-</nav>
+<header id="hdr">
+  <div class="nav">
+    <a href="#top" class="logo">BRYAN BRANG<span>.</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
 
-<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 112px">
-<p style="margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.12em; color: var(--accent)">ENGINEER · FOUNDER · ENTREPRENEUR — LONDON</p>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(44px, 7vw, 92px); line-height: 1.02; letter-spacing: -0.02em; max-width: 1000px">I build infrastructure and the businesses that run on it.</h1>
-<p style="margin: 32px 0 0; max-width: 680px; font-size: 20px; color: #B9B6B0">Myanmar-born electronic engineer. Co-founded an engineering consultancy that delivered 40+ infrastructure projects in Kachin State. Now in London, designing fintech for migrant and underserved workers across Asia.</p>
-<div style="margin-top: 44px; display: flex; flex-wrap: wrap; gap: 16px">
-<a href="#work" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: var(--accent); color: #0E0E10; font-weight: 600; text-decoration: none; border-radius: 4px">See my work</a>
-<a href="#contact" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 1px solid #3A3A40; text-decoration: none; border-radius: 4px; font-weight: 500">Get in touch</a>
-</div>
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="mono">ENGINEER · FOUNDER · ENTREPRENEUR — LONDON</p>
+      <h1>
+        <span class="line"><span>I build infrastructure</span></span>
+        <span class="line"><span>and the businesses</span></span>
+        <span class="line"><span>that <em>run on it.</em></span></span>
+      </h1>
+      <p class="lead">Myanmar-born electronic engineer. Co-founded an engineering consultancy that delivered 40+ infrastructure projects in Kachin State. Now in London, designing fintech for migrant and underserved workers across Asia.</p>
+      <div class="ctas">
+        <a href="#work" class="btn">See my work <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" class="btn ghost">Get in touch</a>
+      </div>
+    </div>
+    <div class="portrait" id="portrait">
+      <div class="ph" data-label="Upload images/profile.jpg">
+        <img src="images/profile.jpg" alt="Portrait of Bryan Brang" onerror="this.remove()">
+      </div>
+      <div class="badge"><i></i>Open to new roles</div>
+    </div>
+  </div>
 </section>
 
-<section style="border-top: 1px solid #26262B; border-bottom: 1px solid #26262B">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 32px">
-<div style="flex: 1 1 220px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700">40+</div><div style="color: #A3A09A; font-size: 15px">infrastructure projects delivered</div></div>
-<div style="flex: 1 1 220px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700">4 yrs</div><div style="color: #A3A09A; font-size: 15px">running Tech-Aid as co-founder</div></div>
-<div style="flex: 1 1 220px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700">CCNA</div><div style="color: #A3A09A; font-size: 15px">plus MTCNA, CompTIA A+, NRSWA</div></div>
-<div style="flex: 1 1 220px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700">3</div><div style="color: #A3A09A; font-size: 15px">languages: English, Burmese, Japanese</div></div>
+<!-- ===== MARQUEE ===== -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Network Engineering</span><b>✦</b><span>Earned Wage Access</span><b>✦</b><span>Infrastructure Delivery</span><b>✦</b><span>Fintech for Migrant Workers</span><b>✦</b><span>MikroTik · Huawei</span><b>✦</b><span>Startup Building</span><b>✦</b>
+    <span>Network Engineering</span><b>✦</b><span>Earned Wage Access</span><b>✦</b><span>Infrastructure Delivery</span><b>✦</b><span>Fintech for Migrant Workers</span><b>✦</b><span>MikroTik · Huawei</span><b>✦</b><span>Startup Building</span><b>✦</b>
+  </div>
 </div>
+
+<div class="wrap">
+  <!-- ===== STATS (numbers count up) ===== -->
+  <div class="stats reveal">
+    <div class="stat"><div class="n"><span data-count="40">0</span>+</div><div class="l">infrastructure projects delivered</div></div>
+    <div class="stat"><div class="n"><span data-count="4">0</span> yrs</div><div class="l">running Tech-Aid as co-founder</div></div>
+    <div class="stat"><div class="n">CCNA</div><div class="l">plus MTCNA, CompTIA A+, NRSWA</div></div>
+    <div class="stat"><div class="n"><span data-count="3">0</span></div><div class="l">languages: English, Burmese, Japanese</div></div>
+  </div>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="reveal"><p class="mono">01 / ABOUT</p></div>
+    <div class="reveal">
+      <h2>Three roles, one thread: practical systems for people who are usually left out.</h2>
+      <p>I started with networks and power — as a network engineer at an ISP and a project electrician with MSF Holland. In 2020 I co-founded Tech-Aid Engineering Consulting Group and kept projects moving through years of regional instability.</p>
+      <p>Today I'm completing an MSc in Entrepreneurship and Business Development at Leeds Beckett, and building toward my long-term goal: an Earned Wage Access platform for workers across Asia.</p>
+    </div>
+  </section>
+
+  <div class="roles">
+    <div class="role reveal" tabindex="0">
+      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="6" rx="1"/><rect x="2" y="15" width="20" height="6" rx="1"/><path d="M6 6h.01M6 18h.01M12 9v6"/></svg>
+      <h3>Engineer</h3>
+      <p>Network design, structured cabling, VOIP/PBX, MikroTik and Huawei, server hardware and rack builds.</p>
+      <div class="more">ISP network engineering at Protocol Technologies and field electrical work with MSF Holland.</div>
+    </div>
+    <div class="role reveal" tabindex="0">
+      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+      <h3>Founder</h3>
+      <p>Co-founded Tech-Aid in Kachin State: clients, crews, budgets and delivery across 40+ projects.</p>
+      <div class="more">2020–2024. Also an Executive Committee member at KASH, the Kachin Enterprise Association.</div>
+    </div>
+    <div class="role reveal" tabindex="0">
+      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
+      <h3>Entrepreneur</h3>
+      <p>Designing ventures in fintech and hiring — from whitepaper and regulation to working prototype.</p>
+      <div class="more">WageFlow Thailand (Earned Wage Access) and LAMP (visa-matched hiring for UK SMEs).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WORK (hover a row to see its photo) ===== -->
+<section class="work" id="work">
+  <div class="wrap">
+    <p class="mono reveal">02 / SELECTED WORK</p>
+    <h2 class="reveal">Projects &amp; ventures</h2>
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="on" data-f="all">All</button>
+      <button data-f="venture">Ventures</button>
+      <button data-f="engineering">Engineering</button>
+      <button data-f="community">Community</button>
+    </div>
+
+    <!-- To add a project: copy one <article> block. data-img = its photo, data-cat = filter group -->
+    <article class="proj reveal" data-cat="engineering venture" data-img="images/tech-aid.jpg">
+      <div class="meta"><p class="tag">FOUNDER</p><p class="when">2020 – 2024 · Kachin State</p></div>
+      <div class="body">
+        <h3>Tech-Aid Engineering Consulting Group</h3>
+        <p>Co-founded and ran an engineering consultancy delivering 40+ infrastructure projects, keeping work going through regional instability after 2021.</p>
+        <p class="stack">Electrical · Networks · Project delivery</p>
+        <div class="ph thumb" data-label="images/tech-aid.jpg"><img src="images/tech-aid.jpg" alt="Tech-Aid project" onerror="this.remove()"></div>
+      </div>
+    </article>
+    <article class="proj reveal" data-cat="venture" data-img="images/wageflow.jpg">
+      <div class="meta"><p class="tag">VENTURE · FINTECH</p><p class="when">Concept &amp; prototype</p></div>
+      <div class="body">
+        <h3>WageFlow Thailand</h3>
+        <p>An Earned Wage Access platform for Myanmar migrant factory workers in Thailand. Full document suite: whitepaper, technical architecture, regulatory compliance and a prototype.</p>
+        <p class="stack">BOT/PSP licensing · PromptPay · Multi-language mobile</p>
+        <div class="ph thumb" data-label="images/wageflow.jpg"><img src="images/wageflow.jpg" alt="WageFlow prototype" onerror="this.remove()"></div>
+      </div>
+    </article>
+    <article class="proj reveal" data-cat="venture" data-img="images/lamp.jpg">
+      <div class="meta"><p class="tag">VENTURE · HR TECH</p><p class="when">Leeds Beckett Startup Bootcamp</p></div>
+      <div class="body">
+        <h3>LAMP</h3>
+        <p>A visa-matched hiring platform connecting international graduates with UK SMEs that hold sponsor licences. Working prototype plus whitepapers, investor pitch pack and a Year 1 pilot plan.</p>
+        <p class="stack">AI skill-quiz verification · Google Sheets backend · Stripe · Admin panel</p>
+        <div class="ph thumb" data-label="images/lamp.jpg"><img src="images/lamp.jpg" alt="LAMP prototype" onerror="this.remove()"></div>
+      </div>
+    </article>
+    <article class="proj reveal" data-cat="community" data-img="images/kachin-relief.jpg">
+      <div class="meta"><p class="tag">WEB · CHARITY</p><p class="when">In progress</p></div>
+      <div class="body">
+        <h3>The Kachin Relief Fund website</h3>
+        <p>Redesigning the UK charity’s site so managers can post news and announcements without touching code.</p>
+        <p class="stack">GitHub Pages</p>
+        <div class="ph thumb" data-label="images/kachin-relief.jpg"><img src="images/kachin-relief.jpg" alt="Kachin Relief Fund website" onerror="this.remove()"></div>
+      </div>
+    </article>
+    <article class="proj reveal" data-cat="engineering" data-img="images/network.jpg">
+      <div class="meta"><p class="tag">ENGINEER</p><p class="when">Protocol Technologies (ISP)</p></div>
+      <div class="body">
+        <h3>Senior Assistant Network Engineer</h3>
+        <p>Built and maintained ISP network infrastructure in Kachin State.</p>
+        <p class="stack">MikroTik · Huawei · Fibre</p>
+        <div class="ph thumb" data-label="images/network.jpg"><img src="images/network.jpg" alt="Network installation" onerror="this.remove()"></div>
+      </div>
+    </article>
+    <article class="proj reveal" data-cat="engineering community" data-img="images/msf.jpg">
+      <div class="meta"><p class="tag">HUMANITARIAN</p><p class="when">MSF Holland · Kachin</p></div>
+      <div class="body">
+        <h3>Project Electrician</h3>
+        <p>Electrical installation and maintenance for Médecins Sans Frontières field operations.</p>
+        <p class="stack">Electrical systems · Field operations</p>
+        <div class="ph thumb" data-label="images/msf.jpg"><img src="images/msf.jpg" alt="MSF field work" onerror="this.remove()"></div>
+      </div>
+    </article>
+  </div>
 </section>
+<div id="preview" class="ph" aria-hidden="true"><img alt=""></div>
 
-<section id="about" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px 40px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 300px"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.12em; color: var(--accent)">01 / ABOUT</p></div>
-<div style="flex: 999 1 560px; min-width: 0">
-<h2 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15; font-weight: 700">Three roles, one thread: practical systems for people who are usually left out.</h2>
-<p style="margin: 0 0 18px; color: #B9B6B0">I started with networks and power — as a network engineer at an ISP and a project electrician with MSF Holland. In 2020 I co-founded Tech-Aid Engineering Consulting Group and kept projects moving through years of regional instability.</p>
-<p style="margin: 0; color: #B9B6B0">Today I'm completing an MSc in Entrepreneurship and Business Development at Leeds Beckett, and building toward my long-term goal: an Earned Wage Access platform for workers across Asia.</p>
-</div>
+<!-- ===== GALLERY (click a photo to enlarge) ===== -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <p class="mono reveal">03 / GALLERY</p>
+    <h2 class="reveal">On the ground</h2>
+    <p class="sub reveal">Moments from projects, ventures and community work.</p>
+    <div class="grid">
+      <figure class="big reveal" tabindex="0"><div class="ph" data-label="images/gallery-1.jpg"><img src="images/gallery-1.jpg" alt="Tech-Aid team on site" onerror="this.remove()"></div><figcaption>Tech-Aid team on site</figcaption></figure>
+      <figure class="reveal" tabindex="0"><div class="ph" data-label="images/gallery-2.jpg"><img src="images/gallery-2.jpg" alt="Network installation" onerror="this.remove()"></div><figcaption>Network installation</figcaption></figure>
+      <figure class="reveal" tabindex="0"><div class="ph" data-label="images/gallery-3.jpg"><img src="images/gallery-3.jpg" alt="Electrical works" onerror="this.remove()"></div><figcaption>Electrical works</figcaption></figure>
+      <figure class="wide reveal" tabindex="0"><div class="ph" data-label="images/gallery-4.jpg"><img src="images/gallery-4.jpg" alt="Leeds Beckett Startup Bootcamp" onerror="this.remove()"></div><figcaption>Leeds Beckett Startup Bootcamp</figcaption></figure>
+      <figure class="reveal" tabindex="0"><div class="ph" data-label="images/gallery-5.jpg"><img src="images/gallery-5.jpg" alt="KASH — Kachin Enterprise Association" onerror="this.remove()"></div><figcaption>KASH — Kachin Enterprise Association</figcaption></figure>
+      <figure class="reveal" tabindex="0"><div class="ph" data-label="images/gallery-6.jpg"><img src="images/gallery-6.jpg" alt="Kachin community, London" onerror="this.remove()"></div><figcaption>Kachin community, London</figcaption></figure>
+      <figure class="wide reveal" tabindex="0"><div class="ph" data-label="images/gallery-7.jpg"><img src="images/gallery-7.jpg" alt="London" onerror="this.remove()"></div><figcaption>London</figcaption></figure>
+    </div>
+  </div>
 </section>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" aria-label="Close">×</button>
+  <img alt="">
+  <p></p>
+</div>
 
-<section style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 120px; display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 1 1 320px; background: #17171A; border: 1px solid #26262B; border-radius: 8px; padding: 32px">
-<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="6" rx="1"></rect><rect x="2" y="15" width="20" height="6" rx="1"></rect><path d="M6 6h.01M6 18h.01M12 9v6"></path></svg>
-<h3 style="margin: 20px 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Engineer</h3>
-<p style="margin: 0; color: #A3A09A; font-size: 16px">Network design, structured cabling, VOIP/PBX, MikroTik and Huawei, server hardware and rack builds.</p>
+<!-- ===== SKILLS ===== -->
+<div class="wrap">
+  <section class="skills" id="skills">
+    <div class="reveal"><p class="mono">04 / SKILLS &amp; EDUCATION</p><h2>Toolkit</h2></div>
+    <div class="cols">
+      <div class="col reveal">
+        <h3>Certifications</h3>
+        <div class="chips"><span class="chip">CCNA</span><span class="chip">MTCNA</span><span class="chip">CompTIA A+</span><span class="chip">NRSWA Unit O1</span></div>
+      </div>
+      <div class="col reveal">
+        <h3>Technical</h3>
+        <div class="chips"><span class="chip">Copper &amp; fibre cabling</span><span class="chip">VOIP / PBX</span><span class="chip">MikroTik</span><span class="chip">Huawei</span><span class="chip">Servers &amp; racks</span><span class="chip">Python</span><span class="chip">Windows &amp; Linux</span></div>
+      </div>
+      <div class="col reveal">
+        <h3>Education</h3>
+        <ul>
+          <li>MSc Entrepreneurship &amp; Business Development — Leeds Beckett University, 2024–2026</li>
+          <li>BEng Electronic Engineering — GPA 4.4/5.0 (UK ENIC: RQF Level 6)</li>
+        </ul>
+      </div>
+      <div class="col reveal">
+        <h3>Community</h3>
+        <ul>
+          <li>Executive Committee — KASH (Kachin Enterprise Association)</li>
+          <li>Manager — The Kachin Relief Fund (UK)</li>
+          <li>Kachin National Organisation UK</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </div>
-<div style="flex: 1 1 320px; background: #17171A; border: 1px solid #26262B; border-radius: 8px; padding: 32px">
-<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"></path></svg>
-<h3 style="margin: 20px 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Founder</h3>
-<p style="margin: 0; color: #A3A09A; font-size: 16px">Co-founded Tech-Aid in Kachin State: clients, crews, budgets and delivery across 40+ projects.</p>
-</div>
-<div style="flex: 1 1 320px; background: #17171A; border: 1px solid #26262B; border-radius: 8px; padding: 32px">
-<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"></path></svg>
-<h3 style="margin: 20px 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Entrepreneur</h3>
-<p style="margin: 0; color: #A3A09A; font-size: 16px">Designing ventures in fintech and hiring — from whitepaper and regulation to working prototype.</p>
-</div>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="mono reveal">05 / CONTACT</p>
+    <h2 class="reveal">Building in telecoms, fintech or ventures for underserved markets? Let's talk.</h2>
+    <p class="reveal" style="color:var(--soft);max-width:620px;margin:0">Open to roles in network and telecoms engineering, technical product and implementation in fintech, and partnerships across Southeast Asia.</p>
+    <div class="ctas reveal">
+      <a href="mailto:[YOUR EMAIL]" class="btn">[YOUR EMAIL] <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="https://www.linkedin.com/in/[YOUR-LINKEDIN]" class="btn ghost">LinkedIn</a>
+      <a href="https://github.com/gumhkawngbrang" class="btn ghost">GitHub</a>
+    </div>
+    <footer>
+      <span>Gum Hkawng Brang Hpaugi (Bryan) · London, UK</span>
+      <span>© 2026</span>
+    </footer>
+  </div>
 </section>
+</main>
 
-<section id="work" style="background: #131316; border-top: 1px solid #26262B">
-<div style="max-width: 1200px; margin: 0 auto; padding: 120px 32px">
-<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.12em; color: var(--accent)">02 / SELECTED WORK</p>
-<h2 style="margin: 0 0 56px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700">Projects &amp; ventures</h2>
-<div style="display: flex; flex-direction: column">
-<!-- PROJECTS: copy an <article> block to add a project -->
-<article style="display: flex; flex-wrap: wrap; gap: 12px 48px; padding: 36px 0; border-top: 1px solid #2A2A30">
-<div style="flex: 1 1 220px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #A3A09A">FOUNDER</p>
-<p style="margin: 6px 0 0; font-size: 14px; color: #8C8983">2020 – 2024 · Kachin State</p>
-</div>
-<div style="flex: 999 1 560px; min-width: 0">
-<h3 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">Tech-Aid Engineering Consulting Group</h3>
-<p style="margin: 0 0 16px; color: #B9B6B0">Co-founded and ran an engineering consultancy delivering 40+ infrastructure projects, keeping work going through regional instability after 2021.</p>
-<p style="margin: 0; font-size: 14px; color: var(--accent); font-family: 'JetBrains Mono', monospace">Electrical · Networks · Project delivery</p>
-</div>
-</article>
+<button id="top-btn" type="button" aria-label="Back to top"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
-<article style="display: flex; flex-wrap: wrap; gap: 12px 48px; padding: 36px 0; border-top: 1px solid #2A2A30">
-<div style="flex: 1 1 220px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #A3A09A">VENTURE · FINTECH</p>
-<p style="margin: 6px 0 0; font-size: 14px; color: #8C8983">Concept &amp; prototype</p>
-</div>
-<div style="flex: 999 1 560px; min-width: 0">
-<h3 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">WageFlow Thailand</h3>
-<p style="margin: 0 0 16px; color: #B9B6B0">An Earned Wage Access platform for Myanmar migrant factory workers in Thailand. Full document suite: whitepaper, technical architecture, regulatory compliance and a prototype.</p>
-<p style="margin: 0; font-size: 14px; color: var(--accent); font-family: 'JetBrains Mono', monospace">BOT/PSP licensing · PromptPay · Multi-language mobile</p>
-</div>
-</article>
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = matchMedia('(hover: hover)').matches;
 
-<article style="display: flex; flex-wrap: wrap; gap: 12px 48px; padding: 36px 0; border-top: 1px solid #2A2A30">
-<div style="flex: 1 1 220px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #A3A09A">VENTURE · HR TECH</p>
-<p style="margin: 6px 0 0; font-size: 14px; color: #8C8983">Leeds Beckett Startup Bootcamp</p>
-</div>
-<div style="flex: 999 1 560px; min-width: 0">
-<h3 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">LAMP</h3>
-<p style="margin: 0 0 16px; color: #B9B6B0">A visa-matched hiring platform connecting international graduates with UK SMEs that hold sponsor licences. Working prototype plus whitepapers, investor pitch pack and a Year 1 pilot plan.</p>
-<p style="margin: 0; font-size: 14px; color: var(--accent); font-family: 'JetBrains Mono', monospace">AI skill-quiz verification · Google Sheets backend · Stripe · Admin panel</p>
-</div>
-</article>
+  // header, progress bar, back-to-top, active nav link
+  const hdr = document.getElementById('hdr'), bar = document.getElementById('progress'), topBtn = document.getElementById('top-btn');
+  const links = [...document.querySelectorAll('nav a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+  function onScroll(){
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    hdr.classList.toggle('scrolled', y > 20);
+    bar.style.width = (h > 0 ? y / h * 100 : 0) + '%';
+    topBtn.classList.toggle('show', y > 600);
+    let cur = -1;
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('active', i === cur));
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  topBtn.addEventListener('click', () => scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}));
 
-<article style="display: flex; flex-wrap: wrap; gap: 12px 48px; padding: 36px 0; border-top: 1px solid #2A2A30">
-<div style="flex: 1 1 220px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #A3A09A">WEB · CHARITY</p>
-<p style="margin: 6px 0 0; font-size: 14px; color: #8C8983">In progress</p>
-</div>
-<div style="flex: 999 1 560px; min-width: 0">
-<h3 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">The Kachin Relief Fund website</h3>
-<p style="margin: 0 0 16px; color: #B9B6B0">Redesigning the UK charity’s site so managers can post news and announcements without touching code.</p>
-<p style="margin: 0; font-size: 14px; color: var(--accent); font-family: 'JetBrains Mono', monospace">GitHub Pages</p>
-</div>
-</article>
+  // scroll reveal + counters
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(el => {
+        const end = +el.dataset.count, t0 = performance.now(), dur = reduce ? 0 : 1400;
+        (function tick(t){ const p = dur ? Math.min((t - t0) / dur, 1) : 1; el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+      });
+      io.unobserve(e.target);
+    });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
 
-<article style="display: flex; flex-wrap: wrap; gap: 12px 48px; padding: 36px 0; border-top: 1px solid #2A2A30">
-<div style="flex: 1 1 220px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #A3A09A">ENGINEER</p>
-<p style="margin: 6px 0 0; font-size: 14px; color: #8C8983">Protocol Technologies (ISP)</p>
-</div>
-<div style="flex: 999 1 560px; min-width: 0">
-<h3 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">Senior Assistant Network Engineer</h3>
-<p style="margin: 0 0 16px; color: #B9B6B0">Built and maintained ISP network infrastructure in Kachin State.</p>
-<p style="margin: 0; font-size: 14px; color: var(--accent); font-family: 'JetBrains Mono', monospace">MikroTik · Huawei · Fibre</p>
-</div>
-</article>
+  // portrait tilt on hover
+  const pr = document.getElementById('portrait');
+  if (canHover && !reduce) {
+    pr.addEventListener('mousemove', e => {
+      const r = pr.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      pr.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+    });
+    pr.addEventListener('mouseleave', () => pr.style.transform = '');
+  }
 
-<article style="display: flex; flex-wrap: wrap; gap: 12px 48px; padding: 36px 0; border-top: 1px solid #2A2A30">
-<div style="flex: 1 1 220px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #A3A09A">HUMANITARIAN</p>
-<p style="margin: 6px 0 0; font-size: 14px; color: #8C8983">MSF Holland · Kachin</p>
-</div>
-<div style="flex: 999 1 560px; min-width: 0">
-<h3 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">Project Electrician</h3>
-<p style="margin: 0 0 16px; color: #B9B6B0">Electrical installation and maintenance for Médecins Sans Frontières field operations.</p>
-<p style="margin: 0; font-size: 14px; color: var(--accent); font-family: 'JetBrains Mono', monospace">Electrical systems · Field operations</p>
-</div>
-</article>
+  // floating project preview that follows the cursor
+  const prev = document.getElementById('preview'), pimg = prev.querySelector('img');
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf;
+  function follow(){ cx += (tx - cx) * .15; cy += (ty - cy) * .15; prev.style.left = cx + 'px'; prev.style.top = cy + 'px'; raf = requestAnimationFrame(follow); }
+  if (canHover) {
+    document.querySelectorAll('.proj').forEach(p => {
+      p.addEventListener('mouseenter', e => {
+        prev.dataset.label = p.dataset.img;
+        pimg.style.display = ''; pimg.src = p.dataset.img;
+        pimg.onerror = () => pimg.style.display = 'none';
+        cx = tx = e.clientX + 200; cy = ty = e.clientY;
+        prev.classList.add('show'); cancelAnimationFrame(raf); follow();
+      });
+      p.addEventListener('mousemove', e => { tx = e.clientX + 200; ty = e.clientY; });
+      p.addEventListener('mouseleave', () => { prev.classList.remove('show'); cancelAnimationFrame(raf); });
+    });
+  }
 
-</div>
-</div>
-</section>
+  // project filters
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll('.proj').forEach(p => p.classList.toggle('hide', f !== 'all' && !p.dataset.cat.split(' ').includes(f)));
+  }));
 
-<section id="skills" style="max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 300px"><p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.12em; color: var(--accent)">03 / SKILLS &amp; EDUCATION</p><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; line-height: 1.15">Toolkit</h2></div>
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap; gap: 40px">
-<div style="flex: 1 1 260px">
-<h3 style="margin: 0 0 14px; font-size: 16px; font-weight: 600">Certifications</h3>
-<p style="margin: 0; color: #B9B6B0; font-size: 16px; white-space: pre-line">CCNA
-MTCNA — MikroTik Certified Network Associate
-CompTIA A+
-NRSWA Unit O1</p>
-</div>
-<div style="flex: 1 1 260px">
-<h3 style="margin: 0 0 14px; font-size: 16px; font-weight: 600">Technical</h3>
-<p style="margin: 0; color: #B9B6B0; font-size: 16px; white-space: pre-line">Copper &amp; fibre structured cabling
-VOIP / PBX
-MikroTik, Huawei networking
-Servers, firmware, rack installation
-Python scripting, Windows &amp; Linux</p>
-</div>
-<div style="flex: 1 1 260px">
-<h3 style="margin: 0 0 14px; font-size: 16px; font-weight: 600">Education</h3>
-<p style="margin: 0; color: #B9B6B0; font-size: 16px; white-space: pre-line">MSc Entrepreneurship &amp; Business Development — Leeds Beckett University, 2024–2026
-BEng Electronic Engineering — GPA 4.4/5.0 (UK ENIC: RQF Level 6)</p>
-</div>
-<div style="flex: 1 1 260px">
-<h3 style="margin: 0 0 14px; font-size: 16px; font-weight: 600">Community</h3>
-<p style="margin: 0; color: #B9B6B0; font-size: 16px; white-space: pre-line">Executive Committee — KASH (Kachin Enterprise Association)
-Manager — The Kachin Relief Fund (UK)
-Kachin National Organisation UK</p>
-</div>
-</div>
-</section>
-
-<section id="contact" style="border-top: 1px solid #26262B">
-<div style="max-width: 1200px; margin: 0 auto; padding: 120px 32px 80px">
-<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.12em; color: var(--accent)">04 / CONTACT</p>
-<h2 style="margin: 0 0 24px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; max-width: 860px">Building in telecoms, fintech or ventures for underserved markets? Let's talk.</h2>
-<p style="margin: 0 0 40px; color: #B9B6B0; max-width: 620px">Open to roles in network and telecoms engineering, technical product and implementation in fintech, and partnerships across Southeast Asia.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px">
-<a href="mailto:[YOUR EMAIL]" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: var(--accent); color: #0E0E10; font-weight: 600; text-decoration: none; border-radius: 4px">[YOUR EMAIL]</a>
-<a href="https://www.linkedin.com/in/[YOUR-LINKEDIN]" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 1px solid #3A3A40; text-decoration: none; border-radius: 4px">LinkedIn</a>
-<a href="https://github.com/gumhkawngbrang" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 1px solid #3A3A40; text-decoration: none; border-radius: 4px">GitHub</a>
-</div>
-<footer style="margin-top: 112px; padding-top: 28px; border-top: 1px solid #26262B; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px; color: #8C8983">
-<span>Gum Hkawng Brang Hpaugi (Bryan) · London, UK</span>
-<span>© 2026</span>
-</footer>
-</div>
-</section>
-
-</div>
+  // gallery lightbox
+  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
+  function openLb(fig){ const img = fig.querySelector('img'); if (!img) return; lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = fig.querySelector('figcaption').textContent; lb.classList.add('open'); lb.querySelector('button').focus(); }
+  function closeLb(){ lb.classList.remove('open'); }
+  document.querySelectorAll('.grid figure').forEach(f => {
+    f.addEventListener('click', () => openLb(f));
+    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(f); } });
+  });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') closeLb(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+})();
+</script>
 </body>
 </html>

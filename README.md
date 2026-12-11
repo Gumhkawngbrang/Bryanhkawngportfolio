@@ -6,7 +6,8 @@ Personal portfolio website: engineer, founder and entrepreneur.
 - All content lives in `index.html`. Click it on GitHub, then the pencil icon, edit, and **Commit changes**.
 - Replace `[YOUR EMAIL]` and `[YOUR-LINKEDIN]` with your details.
 - Each project is one `<article>…</article>` block — copy one to add a project.
-- Accent colour: change `--accent:#E5484D` near the top.
+- Colours: edit the `:root` block at the top of the `<style>` section (`--accent` is the red).
+- Photos: upload them into the `images/` folder — see `images/README.md` for the file names.
 - Press `.` on the repo page to open the full browser editor (github.dev).
 
 The site is served by GitHub Pages from the `main` branch.
