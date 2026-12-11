@@ -12,6 +12,10 @@ Until a photo is uploaded, the site shows a grey box with the file name.
 | `kachin-relief.jpg` | Work — Kachin Relief Fund website |
 | `network.jpg` | Work — Network Engineer (Protocol Technologies) |
 | `msf.jpg` | Work — MSF Holland |
+| `project-water.jpg` | Projects — ICRC water supply, NASA Village (large card) |
+| `project-church.jpg` | Projects — Christ The King Church |
+| `project-steel-house.jpg` | Projects — Steel-structure home |
+| `project-electrical.jpg` | Projects — 15 Common Electrical Problems |
 | `gallery-1.jpg` … `gallery-7.jpg` | Gallery section (gallery-1 is the large one) |
 
 Tip: keep each photo under about 1 MB (around 1600 px wide) so the site loads fast.

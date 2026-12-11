@@ -133,6 +133,32 @@ nav a:hover::after,nav a.active::after{transform:scaleX(1);transform-origin:left
 #preview{position:fixed;left:0;top:0;width:340px;aspect-ratio:4/3;border-radius:10px;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .25s var(--ease);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
 #preview.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 
+/* ===== PROJECTS (case studies) ===== */
+.projects{padding:120px 0;border-top:1px solid var(--line)}
+.projects .intro{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between;margin-bottom:48px}
+.projects .intro p{color:var(--soft);max-width:520px;margin:0}
+.services{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .4s var(--ease),border-color .4s,box-shadow .4s}
+.case:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.case.feature{grid-column:span 2;flex-direction:row;flex-wrap:wrap}
+.case .ph{aspect-ratio:16/10;border:0;border-bottom:1px solid var(--line)}
+.case.feature .ph{flex:1 1 420px;aspect-ratio:auto;min-height:340px;border-bottom:0;border-right:1px solid var(--line)}
+.case:hover .ph img{transform:scale(1.07)}
+.case .ph .label{position:absolute;top:16px;left:16px;z-index:2;background:rgba(14,14,16,.85);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--text)}
+.case .txt{flex:1 1 380px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.case .where{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;color:var(--muted)}
+.case h3{font-size:26px;line-height:1.2;transition:color .25s}
+.case:hover h3{color:var(--accent)}
+.case p.d{margin:0;color:var(--soft);font-size:16px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0;padding:0;list-style:none}
+.facts li{flex:1 1 110px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;transition:border-color .25s}
+.case:hover .facts li{border-color:#3A3A40}
+.facts b{display:block;font-family:'Space Grotesk',sans-serif;font-size:24px;line-height:1.1;color:var(--text)}
+.facts span{font-size:13px;color:var(--muted)}
+.case .ext{align-self:flex-start;margin-top:auto}
+@media (max-width:760px){.cases{grid-template-columns:minmax(0,1fr)}.case.feature{grid-column:auto}.case.feature .ph{border-right:0;border-bottom:1px solid var(--line);min-height:220px}}
+
 /* gallery */
 .gallery{padding:120px 0}
 .gallery h2{margin-bottom:12px}
@@ -208,6 +234,7 @@ footer{margin-top:112px;padding-top:28px;border-top:1px solid var(--line);displa
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -363,10 +390,82 @@ footer{margin-top:112px;padding-top:28px;border-top:1px solid var(--line);displa
 </section>
 <div id="preview" class="ph" aria-hidden="true"><img alt=""></div>
 
+<!-- ===== PROJECTS (Tech-Aid case studies) ===== -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <p class="mono reveal">03 / PROJECTS</p>
+        <h2 class="reveal">Tech-Aid in the field</h2>
+      </div>
+      <div class="reveal">
+        <p>Selected projects delivered by Tech-Aid Engineering Consulting Group across Myitkyina and Kachin State.</p>
+        <div class="services"><span class="chip">Design</span><span class="chip">Cost estimation</span><span class="chip">Construction</span><span class="chip">M&amp;E services</span><span class="chip">Water systems</span></div>
+      </div>
+    </div>
+
+    <div class="cases">
+      <!-- To add a project: copy one <article class="case"> block -->
+      <article class="case feature reveal">
+        <div class="ph" data-label="images/project-water.jpg"><span class="label">WATER · ICRC</span><img src="images/project-water.jpg" alt="Gravity-flow water pipeline works in NASA Village" onerror="this.remove()"></div>
+        <div class="txt">
+          <p class="where">NASA VILLAGE, SADUNG TOWNSHIP · MAR – MAY 2024</p>
+          <h3>Gravity-flow water supply for a resettlement community</h3>
+          <p class="d">Delivered with the ICRC as part of its Durable Solution Project at the Sadung resettlement site. From route survey and intake-structure drawings to pipe laying and concrete works, completed in three months to bring clean water to the village.</p>
+          <ul class="facts">
+            <li><b>5,000 ft</b><span>pipeline</span></li>
+            <li><b>4,111 ft</b><span>above sea level</span></li>
+            <li><b>32</b><span>taps installed</span></li>
+            <li><b>3 months</b><span>start to finish</span></li>
+          </ul>
+          <a class="ext" href="https://www.facebook.com/techaidecg/posts/pfbid0567Ayu3AwsSRz1kLYbMBuATrm3nX2Uts7rmFf4y7cF569ReEBEYW8CxUHFDYkGqel" target="_blank" rel="noopener">See the project post <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="ph" data-label="images/project-church.jpg"><span class="label">CONSTRUCTION</span><img src="images/project-church.jpg" alt="Christ The King Church construction in Myitkyina" onerror="this.remove()"></div>
+        <div class="txt">
+          <p class="where">RADA KAWNG (B), MYITKYINA</p>
+          <h3>Christ The King Church</h3>
+          <p class="d">Structural works for Hkristdu Hkawhkam Nawku Jawng, including concrete pouring and raising the roof columns.</p>
+          <ul class="facts">
+            <li><b>52 × 120 ft</b><span>building</span></li>
+            <li><b>79 ft</b><span>bell tower</span></li>
+            <li><b>19 ft</b><span>roof slab</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="ph" data-label="images/project-steel-house.jpg"><span class="label">DESIGN &amp; BUILD</span><img src="images/project-steel-house.jpg" alt="Single-storey steel-structure house in Myitkyina" onerror="this.remove()"></div>
+        <div class="txt">
+          <p class="where">HTI WAN WARD, MYITKYINA</p>
+          <h3>Steel-structure family home</h3>
+          <p class="d">A modern single-storey house built on a steel frame, from design and cost estimate through to construction and M&amp;E.</p>
+          <ul class="facts">
+            <li><b>1-storey</b><span>steel frame</span></li>
+            <li><b>Full</b><span>design &amp; build</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="case feature reveal">
+        <div class="ph" data-label="images/project-electrical.jpg"><span class="label">KNOWLEDGE SHARING</span><img src="images/project-electrical.jpg" alt="15 Common Electrical Problems series" onerror="this.remove()"></div>
+        <div class="txt">
+          <p class="where">TECH-AID FACEBOOK PAGE · 1.5K FOLLOWERS</p>
+          <h3>15 Common Electrical Problems</h3>
+          <p class="d">A public education series in Burmese explaining everyday electrical faults and how to stay safe — part of building trust with the community Tech-Aid serves.</p>
+          <a class="ext" href="https://www.facebook.com/techaidecg/" target="_blank" rel="noopener">Visit Tech-Aid on Facebook <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ===== GALLERY (click a photo to enlarge) ===== -->
 <section class="gallery" id="gallery">
   <div class="wrap">
-    <p class="mono reveal">03 / GALLERY</p>
+    <p class="mono reveal">04 / GALLERY</p>
     <h2 class="reveal">On the ground</h2>
     <p class="sub reveal">Moments from projects, ventures and community work.</p>
     <div class="grid">
@@ -389,7 +488,7 @@ footer{margin-top:112px;padding-top:28px;border-top:1px solid var(--line);displa
 <!-- ===== SKILLS ===== -->
 <div class="wrap">
   <section class="skills" id="skills">
-    <div class="reveal"><p class="mono">04 / SKILLS &amp; EDUCATION</p><h2>Toolkit</h2></div>
+    <div class="reveal"><p class="mono">05 / SKILLS &amp; EDUCATION</p><h2>Toolkit</h2></div>
     <div class="cols">
       <div class="col reveal">
         <h3>Certifications</h3>
@@ -421,7 +520,7 @@ footer{margin-top:112px;padding-top:28px;border-top:1px solid var(--line);displa
 <!-- ===== CONTACT ===== -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <p class="mono reveal">05 / CONTACT</p>
+    <p class="mono reveal">06 / CONTACT</p>
     <h2 class="reveal">Building in telecoms, fintech or ventures for underserved markets? Let's talk.</h2>
     <p class="reveal" style="color:var(--soft);max-width:620px;margin:0">Open to roles in network and telecoms engineering, technical product and implementation in fintech, and partnerships across Southeast Asia.</p>
     <div class="ctas reveal">
