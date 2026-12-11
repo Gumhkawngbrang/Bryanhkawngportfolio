@@ -1,4 +1,4 @@
-# Bryan Brang — Portfolio
+# Bryan Hkawng — Portfolio
 
 Personal portfolio website: engineer, founder and entrepreneur.
 
