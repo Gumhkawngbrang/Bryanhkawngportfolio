@@ -1,22 +1,15 @@
 # Photos
 
-Upload your photos into this folder using these exact file names (lower case, `.jpg`).
-Photo spaces stay hidden until the matching file is uploaded, so the site never shows empty boxes. The Gallery section (and its menu link) appears automatically once at least one gallery photo exists.
+Upload photos into this folder using these exact file names (lower case, `.jpg`).
+Each photo space stays hidden until its file exists, so the site never shows empty boxes.
 
 | File name | Where it appears |
 |---|---|
-| `profile.jpg` | Hero portrait (portrait shape, about 4:5) |
-| `tech-aid.jpg` | Work — Tech-Aid Engineering |
-| `wageflow.jpg` | Work — WageFlow Thailand |
-| `lamp.jpg` | Work — LAMP |
-| `kachin-relief.jpg` | Work — Kachin Relief Fund website |
-| `network.jpg` | Work — Network Engineer (Protocol Technologies) |
-| `msf.jpg` | Work — MSF Holland |
-| `project-water.jpg` | Projects — ICRC water supply, NASA Village (large card) |
-| `project-church.jpg` | Projects — Christ The King Church |
-| `project-steel-house.jpg` | Projects — Steel-structure home |
-| `project-electrical.jpg` | Projects — 15 Common Electrical Problems |
-| `gallery-1.jpg` … `gallery-7.jpg` | Gallery section (gallery-1 is the large one) |
+| `profile.jpg` | Hero portrait (already uploaded) |
+| `project-datacentre.jpg` | Project highlights — Kachin State Government Office complex (large card) |
+| `project-hospital.jpg` | Project highlights — MSF healthcare facility |
+| `project-fibre.jpg` | Project highlights — Live fibre links, Myitkyina–Bhamo |
+| `project-water.jpg` | Project highlights — Water, sanitation & solar for IDP communities |
+| `project-mep.jpg` | Project highlights — MEP systems for schools, churches & homes |
 
 Tip: keep each photo under about 1 MB (around 1600 px wide) so the site loads fast.
-To change a gallery caption, edit the text inside `<figcaption>` in `index.html`.
