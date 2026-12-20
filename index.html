@@ -5,270 +5,242 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bryan Hkawng — Engineer, Founder, Entrepreneur</title>
 <meta name="description" content="Bryan Hkawng — Myanmar-born electronic engineer, founder and entrepreneur based in London.">
+<meta property="og:title" content="Bryan Hkawng — Engineer, Founder, Entrepreneur">
+<meta property="og:description" content="Electronic engineer and co-founder of Tech-Aid Engineering Consulting Group. Now in London, building fintech for underserved workers across Asia.">
+<meta property="og:image" content="images/profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ===== EDIT YOUR COLOURS HERE ===== */
 :root{
-  --accent:#FF9F1C;   /* safety amber */
-  --cyan:#4FC3F7;     /* blueprint line */
-  --bg:#0A1118; --bg2:#0D1620; --card:#101B26; --line:#1D2C3A;
-  --text:#E8EEF3; --soft:#AEBBC7; --muted:#8B9BAA;
-  --edge:#2B3D4E; --grid:rgba(79,195,247,.06);
+  --accent:#1F4FD1;          /* engineering blue */
+  --accent-soft:#E8EEFC;
+  --bg:#F7F6F3;              /* warm paper */
+  --surface:#FFFFFF;
+  --ink:#121417;
+  --soft:#474E57;
+  --muted:#6B7280;
+  --line:#E4E1DB;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(rgba(79,195,247,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(79,195,247,.035) 1px,transparent 1px);background-size:160px 160px,160px 160px,32px 32px,32px 32px;color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{display:block;max-width:100%}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-.mono{display:flex;align-items:center;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.12em;color:var(--accent);margin:0 0 16px}
-h1,h2,h3{font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:700;margin:0}
-h2{font-size:clamp(32px,4vw,46px);line-height:1.1;letter-spacing:-.01em}
-.mono::after{content:"";flex:0 0 48px;height:1px;background:currentColor;opacity:.6}
-section{position:relative}
-
-/* progress bar */
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;margin:0;letter-spacing:-.02em;color:var(--ink)}
+h2{font-size:clamp(30px,3.6vw,42px);line-height:1.12;font-weight:600}
+.label{align-self:start;display:inline-flex;align-items:center;gap:12px;margin:0 0 20px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.label b{font-weight:500;color:var(--accent)}
+section{padding:120px 0}
+.rule{border-top:1px solid var(--line)}
 
 /* nav */
-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.scrolled{background:rgba(10,17,24,.86);backdrop-filter:blur(12px);border-color:var(--line)}
-.nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:18px 32px;max-width:1200px;margin:0 auto}
-.logo{font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:700;font-size:20px;text-decoration:none;letter-spacing:.02em}
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(247,246,243,.88);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;max-width:1160px;margin:0 auto;padding:20px 32px}
+.logo{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:18px;letter-spacing:-.01em;text-decoration:none}
 .logo span{color:var(--accent)}
-nav ul{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none;margin:0;padding:0;font-size:15px}
-nav a{position:relative;text-decoration:none;padding:10px 0;display:inline-block;color:var(--soft);transition:color .2s}
-nav a::after{content:"";position:absolute;left:0;bottom:4px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
-nav a:hover,nav a.active{color:var(--text)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 30px;list-style:none;margin:0;padding:0;font-size:15px}
+nav a{position:relative;display:inline-block;padding:10px 0;text-decoration:none;color:var(--soft);transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;bottom:6px;height:1.5px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+nav a:hover,nav a.active{color:var(--ink)}
 nav a:hover::after,nav a.active::after{transform:scaleX(1);transform-origin:left}
 
-/* buttons */
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:2px;font-weight:600;font-family:'IBM Plex Mono',monospace;font-size:15px;letter-spacing:.02em;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:#0A1118;transition:transform .25s var(--ease),box-shadow .25s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px -10px var(--accent)}
+/* buttons & links */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:500;font-size:16px;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:#fff;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s}
+.btn:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
 .btn svg{transition:transform .25s var(--ease)}
-.btn:hover svg{transform:translateX(4px)}
-.btn.ghost{background:transparent;color:var(--text);border-color:var(--edge)}
-.btn.ghost:hover{border-color:var(--accent);box-shadow:none}
-
-/* photo slots: shows label until you upload the image */
-.ph{position:relative;overflow:hidden;background:#0F1923;border:1px solid var(--line)}
-.ph::before{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6F8296;letter-spacing:.06em}
-.ph img{position:relative;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .5s}
+.btn:hover svg{transform:translateX(3px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#CFCBC3}
+.btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+.link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:500;color:var(--accent);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .35s var(--ease)}
+.link:hover{background-size:100% 1px}
+.link svg{transition:transform .25s var(--ease)}
+.link:hover svg{transform:translate(2px,-2px)}
 
 /* hero */
-.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 80px}
-.hero .wrap{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 96px}
+.hero .wrap{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:72px}
 .hero-text{flex:999 1 520px;min-width:0}
-.hero h1{font-size:clamp(40px,4.8vw,68px);line-height:1.02;letter-spacing:-.02em}
-.hero h1 .line{display:block;overflow:hidden}
-.hero h1 .line span{display:inline-block;transform:translateY(105%);animation:rise 1s var(--ease) forwards}
-.hero h1 .line:nth-child(2) span{animation-delay:.12s}
-.hero h1 .line:nth-child(3) span{animation-delay:.24s}
+.hero h1{font-size:clamp(42px,5.4vw,72px);line-height:1.04;font-weight:600;letter-spacing:-.035em}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.hero h1{font-weight:700;text-transform:none}
-@keyframes rise{to{transform:none}}
-.hero p.lead{margin:28px 0 0;max-width:620px;font-size:20px;color:var(--soft)}
-.hero .ctas{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px}
-
-/* ===== PROFILE spec sheet ===== */
-.profile{position:relative;flex:1 1 400px;max-width:480px;margin:0;font-family:'IBM Plex Mono',monospace;transform-style:preserve-3d;transition:transform .2s ease-out}
-.sheet-top{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.1em;color:var(--muted);padding:0 2px 10px}
-.frame{position:relative;padding:12px;border:1px solid var(--edge);background:rgba(13,22,32,.7)}
-.frame .ph{aspect-ratio:4/5;border:0;border-radius:0}
-.frame .ph img{filter:contrast(1.04) saturate(1.05);transition:filter .6s,transform .7s var(--ease)}
-.frame{box-shadow:0 40px 80px -40px rgba(255,159,28,.25),0 0 0 1px rgba(255,159,28,.08)}
-.profile:hover .frame .ph img{filter:contrast(1.06) saturate(1.1);transform:scale(1.03)}
-.frame .c{position:absolute;width:18px;height:18px;border-color:var(--accent);border-style:solid;border-width:0;z-index:3;transition:all .35s var(--ease)}
-.c.tl{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}.c.tr{top:-1px;right:-1px;border-top-width:2px;border-right-width:2px}
-.c.bl{bottom:-1px;left:-1px;border-bottom-width:2px;border-left-width:2px}.c.br{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
-.profile:hover .c{width:30px;height:30px}
-.scan{position:absolute;left:12px;right:12px;top:12px;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:0;z-index:2}
-.profile:hover .scan{animation:scan 1.8s var(--ease) 1}
-@keyframes scan{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(560px)}}
-.dim-v{position:absolute;top:12px;bottom:12px;right:-30px;width:1px;background:var(--edge)}
-.dim-v::before,.dim-v::after{content:"";position:absolute;left:-5px;width:11px;height:1px;background:var(--edge)}
-.dim-v::before{top:0}.dim-v::after{bottom:0}
-.dim-v span{position:absolute;top:50%;left:-7px;transform:translateY(-50%);writing-mode:vertical-rl;white-space:nowrap;font-size:10px;letter-spacing:.18em;color:var(--muted);background:var(--bg);padding:8px 0}
-.titleblock{width:100%;border-collapse:collapse;margin-top:-1px;font-size:13px}
-.titleblock th,.titleblock td{border:1px solid var(--edge);padding:9px 12px;text-align:left;vertical-align:top}
-.titleblock th{width:34%;font-weight:500;font-size:11px;letter-spacing:.12em;color:var(--muted);background:rgba(13,22,32,.7)}
-.titleblock td{color:var(--text);background:rgba(10,17,24,.6)}
-.titleblock tr:first-child td{font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:600;font-size:16px;color:var(--accent)}
-.live{display:inline-flex;align-items:center;gap:8px}
-.live i{width:8px;height:8px;border-radius:50%;background:#3DD68C;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,214,140,.6)}70%{box-shadow:0 0 0 9px rgba(61,214,140,0)}100%{box-shadow:0 0 0 0 rgba(61,214,140,0)}}
-.coords{position:absolute;right:32px;bottom:24px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:#5C7084}
-@media (max-width:760px){.dim-v{display:none}.coords{display:none}}
-
-/* marquee */
-.marquee{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2)}
-.track{display:flex;gap:48px;width:max-content;animation:scroll 40s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-.track span{font-family:'IBM Plex Sans Condensed',sans-serif;font-size:28px;font-weight:500;color:#5C7084;white-space:nowrap;transition:color .2s}
-.track span:hover{color:var(--accent)}
-.track b{color:var(--accent);font-weight:500}
-@keyframes scroll{to{transform:translateX(-50%)}}
+.hero .lead{margin:28px 0 0;max-width:560px;font-size:19px;color:var(--soft)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.portrait{flex:1 1 340px;max-width:430px;margin:0}
+.portrait .img{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:#E9E6E0}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1.2s var(--ease)}
+.portrait:hover img{transform:scale(1.03)}
+.portrait figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.portrait figcaption strong{display:block;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:17px}
+.portrait figcaption span{font-size:14px;color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px!important;color:var(--ink)!important;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.status i{width:7px;height:7px;border-radius:50%;background:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
 
 /* stats */
-.stats{display:flex;flex-wrap:wrap;gap:32px;padding:64px 0}
-.stat{flex:1 1 220px}
-.stat .n{font-family:'IBM Plex Sans Condensed',sans-serif;font-size:52px;font-weight:700;line-height:1}
-.stat .l{color:var(--muted);font-size:15px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:36px 28px 36px 0}
+.stat + .stat{padding-left:28px;border-left:1px solid var(--line)}
+.stat .n{font-family:'Inter Tight',sans-serif;font-size:44px;font-weight:600;line-height:1;letter-spacing:-.03em}
+.stat .l{margin-top:10px;font-size:14px;color:var(--muted)}
 
-/* about + roles */
-.about{display:flex;flex-wrap:wrap;gap:48px;padding:80px 0 48px}
-.about > div:first-child{flex:1 1 300px}
-.about > div:last-child{flex:999 1 560px;min-width:0}
-.about p{color:var(--soft);margin:18px 0 0}
-.roles{display:flex;flex-wrap:wrap;gap:20px;padding-bottom:120px}
-.role{flex:1 1 320px;position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:32px;transition:transform .35s var(--ease),border-color .35s}
-.role::before{content:"";position:absolute;inset:auto -40% -60% auto;width:260px;height:260px;border-radius:50%;background:var(--accent);opacity:0;filter:blur(70px);transition:opacity .4s}
-.role:hover{transform:translateY(-8px);border-color:var(--accent)}
-.role:hover::before{opacity:.25}
-.role svg{transition:transform .5s var(--ease)}
-.role:hover svg{transform:rotate(-8deg) scale(1.15)}
-.role h3{margin:20px 0 10px;font-size:24px}
-.role p{margin:0;color:var(--muted);font-size:16px}
-.role .more{margin-top:18px;max-height:0;opacity:0;overflow:hidden;font-size:15px;color:var(--soft);transition:max-height .45s var(--ease),opacity .3s}
-.role:hover .more,.role:focus-within .more{max-height:200px;opacity:1}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+.about p{margin:20px 0 0;color:var(--soft);max-width:680px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:80px;border-top:1px solid var(--line)}
+.role{padding:32px 32px 8px 0}
+.role + .role{padding-left:32px;border-left:1px solid var(--line)}
+.role .num{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent)}
+.role h3{margin:14px 0 10px;font-size:22px;font-weight:600}
+.role p{margin:0;font-size:15.5px;color:var(--soft)}
 
-/* work list with floating preview */
-.work{background:var(--bg2);border-top:1px solid var(--line);padding:120px 0}
-.work h2{margin-bottom:48px}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
-.filters button{font:500 14px 'IBM Plex Mono',monospace;color:var(--soft);background:transparent;border:1px solid var(--edge);border-radius:2px;min-height:44px;padding:0 20px;cursor:pointer;transition:all .2s}
-.filters button:hover{border-color:var(--text);color:var(--text)}
-.filters button.on{background:var(--accent);border-color:var(--accent);color:#0A1118}
-.proj{position:relative;display:flex;flex-wrap:wrap;gap:12px 48px;padding:36px 0;border-top:1px solid var(--line);cursor:default;transition:padding .35s var(--ease)}
-.proj::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.proj:hover::after{transform:scaleX(1)}
-.proj:hover{padding-left:20px}
+/* work list */
+.work .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;transition:all .2s}
+.filters button:hover{border-color:#CFCBC3;color:var(--ink)}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:12px 48px;padding:32px 0;border-top:1px solid var(--line);transition:background .3s}
+.proj:last-of-type{border-bottom:1px solid var(--line)}
 .proj.hide{display:none}
-.proj .meta{flex:1 1 220px}
-.proj .meta .tag{margin:0;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.08em;color:var(--muted)}
-.proj .meta .when{margin:6px 0 0;font-size:14px;color:#7D8E9E}
-.proj .body{flex:999 1 560px;min-width:0}
-.proj h3{font-size:28px;margin-bottom:10px;transition:color .25s}
-.proj:hover h3{color:var(--accent)}
-.proj .body p{margin:0 0 16px;color:var(--soft)}
-.proj .stack{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--accent);margin:0}
-.ext{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:1px solid var(--edge);transition:color .2s,border-color .2s}
-.ext:hover{color:var(--accent);border-color:var(--accent)}
-.ext svg{transition:transform .25s var(--ease)}.ext:hover svg{transform:translate(2px,-2px)}
-.proj .thumb{display:none;width:100%;aspect-ratio:16/9;border-radius:3px;margin-top:8px}
-#preview{position:fixed;left:0;top:0;width:340px;aspect-ratio:4/3;border-radius:3px;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .25s var(--ease);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.proj .tag{margin:0;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.proj .when{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.proj h3{font-size:24px;font-weight:600;margin-bottom:8px;transition:color .25s,transform .35s var(--ease)}
+.proj:hover h3{transform:translateX(6px)}
+.proj .body p{margin:0;color:var(--soft)}
+.proj .stack{margin-top:12px!important;font-size:14px;color:var(--muted)!important}
+.proj .thumb{display:none;margin-top:16px;aspect-ratio:16/9;overflow:hidden;border-radius:6px}
+.proj .thumb img{width:100%;height:100%;object-fit:cover}
+#preview{position:fixed;left:0;top:0;width:320px;aspect-ratio:4/3;border-radius:6px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .25s,transform .3s var(--ease);box-shadow:0 30px 60px -20px rgba(18,20,23,.35)}
 #preview.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#preview img{width:100%;height:100%;object-fit:cover}
 
-/* ===== PROJECTS (case studies) ===== */
-.projects{padding:120px 0;border-top:1px solid var(--line)}
-.projects .intro{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between;margin-bottom:48px}
-.projects .intro p{color:var(--soft);max-width:520px;margin:0}
+/* projects / case studies */
+.projects{background:var(--surface)}
+.projects .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:56px}
+.projects .intro p{margin:0;color:var(--soft)}
 .services{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.case{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:3px;overflow:hidden;transition:transform .4s var(--ease),border-color .4s,box-shadow .4s}
-.case:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.chip{display:inline-block;font-size:13.5px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.case{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
+.case:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(18,20,23,.28)}
 .case.feature{grid-column:span 2;flex-direction:row;flex-wrap:wrap}
-.case .ph{aspect-ratio:16/10;border:0;border-bottom:1px solid var(--line)}
-.case.feature .ph{flex:1 1 420px;aspect-ratio:auto;min-height:340px;border-bottom:0;border-right:1px solid var(--line)}
-.case:hover .ph img{transform:scale(1.07)}
-.case .ph .label{position:absolute;top:16px;left:16px;z-index:2;background:rgba(10,17,24,.86);border:1px solid var(--line);border-radius:2px;padding:6px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--text)}
-.case .txt{flex:1 1 380px;padding:32px;display:flex;flex-direction:column;gap:14px}
-.case .where{margin:0;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;color:var(--muted)}
-.case h3{font-size:26px;line-height:1.2;transition:color .25s}
-.case:hover h3{color:var(--accent)}
+.case .img{aspect-ratio:16/10;overflow:hidden}
+.case.feature .img{flex:1 1 440px;aspect-ratio:auto;min-height:340px}
+.case .img img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.case:hover .img img{transform:scale(1.04)}
+.case .txt{flex:1 1 400px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.case .kind{margin:0;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.case .where{margin:0;font-size:14px;color:var(--muted)}
+.case h3{font-size:24px;line-height:1.2;font-weight:600}
 .case p.d{margin:0;color:var(--soft);font-size:16px}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0;padding:0;list-style:none}
-.facts li{flex:1 1 110px;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:12px 14px;transition:border-color .25s}
-.case:hover .facts li{border-color:var(--edge)}
-.facts b{display:block;font-family:'IBM Plex Sans Condensed',sans-serif;font-size:24px;line-height:1.1;color:var(--text)}
+.facts{display:flex;flex-wrap:wrap;margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.facts li{flex:1 1 110px;padding:14px 16px 0 0}
+.facts li + li{padding-left:16px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:600;letter-spacing:-.02em}
 .facts span{font-size:13px;color:var(--muted)}
-.case .ext{align-self:flex-start;margin-top:auto}
-@media (max-width:760px){.cases{grid-template-columns:minmax(0,1fr)}.case.feature{grid-column:auto}.case.feature .ph{border-right:0;border-bottom:1px solid var(--line);min-height:220px}}
+.case .link{align-self:flex-start;margin-top:auto}
 
-/* gallery */
-.gallery{padding:120px 0}
-.gallery h2{margin-bottom:12px}
-.gallery .sub{color:var(--soft);margin:0 0 48px;max-width:620px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:14px}
-.grid figure{position:relative;overflow:hidden;margin:0;border-radius:3px;cursor:zoom-in}
+/* gallery (hidden automatically until photos exist) */
+.gallery .sub{color:var(--soft);margin:16px 0 48px;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:12px}
+.grid figure{position:relative;overflow:hidden;margin:0;border-radius:6px;cursor:zoom-in;background:#E9E6E0}
 .grid figure.big{grid-column:span 2;grid-row:span 2}
 .grid figure.wide{grid-column:span 2}
-.grid figure .ph{width:100%;height:100%;border-radius:3px}
-.grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:15px;transform:translateY(100%);transition:transform .4s var(--ease);z-index:2}
-.grid figure:hover img{transform:scale(1.08)}
-.grid figure:hover figcaption,.grid figure:focus-visible figcaption{transform:none}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.grid figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13.5px;padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(8px);transition:all .35s var(--ease)}
+.grid figure:hover img{transform:scale(1.05)}
+.grid figure:hover figcaption,.grid figure:focus-visible figcaption{opacity:1;transform:none}
 .grid figure:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-
-/* lightbox */
-#lightbox{position:fixed;inset:0;z-index:80;background:rgba(6,11,16,.95);display:none;align-items:center;justify-content:center;padding:40px;flex-direction:column;gap:16px}
+#lightbox{position:fixed;inset:0;z-index:80;background:rgba(18,20,23,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:40px}
 #lightbox.open{display:flex}
-#lightbox img{max-height:80vh;max-width:90vw;border-radius:3px}
-#lightbox p{color:var(--soft);margin:0}
-#lightbox button{position:absolute;top:20px;right:24px;width:48px;height:48px;border-radius:50%;border:1px solid var(--edge);background:transparent;color:var(--text);font-size:22px;cursor:pointer}
+#lightbox img{max-height:80vh;max-width:90vw;border-radius:6px}
+#lightbox p{color:#E5E7EB;margin:0}
+#lightbox button{position:absolute;top:20px;right:24px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:22px;cursor:pointer}
 
 /* skills */
-.skills{display:flex;flex-wrap:wrap;gap:48px;padding:120px 0;border-top:1px solid var(--line)}
-.skills > div:first-child{flex:1 1 300px}
-.skills .cols{flex:999 1 560px;min-width:0;display:flex;flex-wrap:wrap;gap:40px}
-.skills .col{flex:1 1 260px}
-.skills h3{font-family:'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;font-size:13px!important;color:var(--accent);font-size:16px;font-weight:600;margin:0 0 14px}
+.skills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+.skills dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}
+.skills .row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.skills dt{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.skills dd{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--edge);border-radius:2px;font-family:'IBM Plex Mono',monospace;font-size:13px!important;padding:7px 14px;font-size:14px;color:var(--soft);transition:all .2s}
-.chip:hover{border-color:var(--accent);color:var(--text);transform:translateY(-2px)}
-.skills ul{list-style:none;margin:0;padding:0;color:var(--soft);font-size:16px}
-.skills li{padding:10px 0;border-bottom:1px solid var(--line)}
+.skills ul{list-style:none;margin:0;padding:0;color:var(--soft)}
+.skills li + li{margin-top:8px}
+.skills li strong{color:var(--ink);font-weight:500}
 
 /* contact */
-.contact{border-top:1px solid var(--line);padding:120px 0 60px}
-.contact h2{font-size:clamp(36px,5vw,64px);line-height:1.05;max-width:880px;margin-bottom:24px}
-.contact .ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
-footer{margin-top:112px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:#7D8E9E}
-#top-btn{position:fixed;right:24px;bottom:24px;width:48px;height:48px;border-radius:50%;background:var(--card);border:1px solid var(--edge);color:var(--text);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:45}
-#top-btn.show{opacity:1;pointer-events:auto}
-#top-btn:hover{border-color:var(--accent);transform:translateY(-3px)}
+.contact{background:var(--ink);color:#fff}
+.contact .label{color:#9CA3AF}.contact .label b{color:#8FB0FF}
+.contact h2{color:#fff;font-size:clamp(34px,4.6vw,58px);line-height:1.06;max-width:820px}
+.contact p.sub{color:#B8BEC7;max-width:580px;margin:24px 0 0}
+.contact .btn{background:#fff;color:var(--ink);border-color:#fff}
+.contact .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.contact .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.contact .btn.ghost:hover{border-color:#fff}
+footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:100px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:#9CA3AF}
 
-/* scroll reveal */
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+#top-btn{position:fixed;right:24px;bottom:24px;width:46px;height:46px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:45;box-shadow:0 8px 20px -10px rgba(0,0,0,.2)}
+#top-btn.show{opacity:1;pointer-events:auto}
+#top-btn:hover{transform:translateY(-3px)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 
-/* phones & touch */
-@media (max-width:760px){
+/* responsive */
+@media (max-width:900px){
+  .about,.skills,.projects .intro{grid-template-columns:minmax(0,1fr);gap:20px}
+  .roles{grid-template-columns:minmax(0,1fr)}
+  .role,.role + .role{padding:28px 0 4px;border-left:0}
+  .role + .role{border-top:1px solid var(--line)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .proj{grid-template-columns:minmax(0,1fr)}
+  .cases{grid-template-columns:minmax(0,1fr)}
+  .case.feature{grid-column:auto}
+  .case.feature .img{min-height:220px}
+  .skills .row{grid-template-columns:minmax(0,1fr);gap:10px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}
+}
+@media (max-width:640px){
+  .wrap,.nav{padding-left:20px;padding-right:20px}
+  section{padding:88px 0}
+  .hero{padding-top:150px}
+  .hero .wrap{gap:48px}
   nav{width:100%}
   nav ul{flex-wrap:nowrap;overflow-x:auto;gap:0 22px;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent)}
   nav ul::-webkit-scrollbar{display:none}
   nav a{white-space:nowrap}
-  .hero{padding-top:150px}
-  .mono::after{display:none}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:160px}
-  .grid figure.big{grid-column:span 2}
-    .nav{padding:14px 20px}.wrap{padding:0 20px}
+  .stat .n{font-size:34px}
+  .stat,.stat + .stat{padding:24px 16px 24px 0}
+  .stat:nth-child(even){padding-left:16px}
 }
 @media (hover:none){
   .proj .thumb{display:block}
-  .grid figcaption{transform:none}
-  .role .more{max-height:200px;opacity:1}
+  .grid figcaption{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
-  .hero h1 .line span{transform:none}
 }
 </style>
 </head>
 <body>
-<div id="progress"></div>
 
 <header id="hdr">
   <div class="nav">
-    <a href="#top" class="logo">BRYAN HKAWNG<span>.</span></a>
+    <a href="#top" class="logo">Bryan Hkawng<span>.</span></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#gallery">Gallery</a></li>
+        <li id="nav-gallery"><a href="#gallery">Gallery</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -279,171 +251,132 @@ footer{margin-top:112px;padding-top:28px;border-top:1px solid var(--line);displa
 <main>
 <!-- ===== HERO ===== -->
 <section class="hero" id="top">
-  <div class="coords" id="coords" aria-hidden="true">X 0000 · Y 0000</div>
   <div class="wrap">
     <div class="hero-text">
-      <p class="mono">[00] — ENGINEER · FOUNDER · ENTREPRENEUR</p>
-      <h1>
-        <span class="line"><span>I build infrastructure</span></span>
-        <span class="line"><span>and the businesses</span></span>
-        <span class="line"><span>that <em>run on it.</em></span></span>
-      </h1>
-      <p class="lead">Myanmar-born electronic engineer. Co-founded an engineering consultancy that delivered 40+ infrastructure projects in Kachin State. Now in London, designing fintech for migrant and underserved workers across Asia.</p>
-      <div class="ctas">
+      <p class="label reveal"><b>Engineer</b> · Founder · Entrepreneur</p>
+      <h1 class="reveal">I build infrastructure and the businesses that <em>run on it.</em></h1>
+      <p class="lead reveal">Myanmar-born electronic engineer. I co-founded an engineering consultancy that delivered 40+ infrastructure projects in Kachin State. Now in London, designing fintech for migrant and underserved workers across Asia.</p>
+      <div class="ctas reveal">
         <a href="#work" class="btn">See my work <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="#contact" class="btn ghost">Get in touch</a>
       </div>
     </div>
-    <figure class="profile" id="portrait">
-      <div class="sheet-top"><span>FIG. 01</span><span>PROFILE — B. HKAWNG</span><span>REV. 2026</span></div>
-      <div class="frame">
-        <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-        <div class="ph" data-label="Upload images/profile.jpg">
-          <img src="images/profile.jpg" alt="Portrait of Bryan Hkawng" style="object-position:50% 30%" onerror="this.remove()">
-        </div>
-        <div class="scan" aria-hidden="true"></div>
-        <div class="dim-v" aria-hidden="true"><span>ENGINEER · FOUNDER</span></div>
-      </div>
-      <table class="titleblock">
-        <tr><th>NAME</th><td>Bryan Hkawng</td></tr>
-        <tr><th>DISCIPLINE</th><td>Electronic Engineering, BEng</td></tr>
-        <tr><th>ROLE</th><td>Engineer · Co-founder, Tech-Aid</td></tr>
-        <tr><th>BASE</th><td>London, UK</td></tr>
-        <tr><th>STATUS</th><td><span class="live"><i></i>Open to new roles</span></td></tr>
-      </table>
+    <figure class="portrait reveal">
+      <div class="img"><img src="images/profile.jpg" alt="Portrait of Bryan Hkawng"></div>
+      <figcaption>
+        <div><strong>Bryan Hkawng</strong><span>Electronic Engineer · London</span></div>
+        <span class="status"><i></i>Open to roles</span>
+      </figcaption>
     </figure>
   </div>
 </section>
 
-<!-- ===== MARQUEE ===== -->
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span>Network Engineering</span><b>+</b><span>Earned Wage Access</span><b>+</b><span>Infrastructure Delivery</span><b>+</b><span>Fintech for Migrant Workers</span><b>+</b><span>MikroTik · Huawei</span><b>+</b><span>Startup Building</span><b>+</b>
-    <span>Network Engineering</span><b>+</b><span>Earned Wage Access</span><b>+</b><span>Infrastructure Delivery</span><b>+</b><span>Fintech for Migrant Workers</span><b>+</b><span>MikroTik · Huawei</span><b>+</b><span>Startup Building</span><b>+</b>
-  </div>
-</div>
-
 <div class="wrap">
-  <!-- ===== STATS (numbers count up) ===== -->
+  <!-- ===== STATS ===== -->
   <div class="stats reveal">
-    <div class="stat"><div class="n"><span data-count="40">0</span>+</div><div class="l">infrastructure projects delivered</div></div>
-    <div class="stat"><div class="n"><span data-count="4">0</span> yrs</div><div class="l">running Tech-Aid as co-founder</div></div>
-    <div class="stat"><div class="n">CCNA</div><div class="l">plus MTCNA, CompTIA A+, NRSWA</div></div>
-    <div class="stat"><div class="n"><span data-count="3">0</span></div><div class="l">languages: English, Burmese, Japanese</div></div>
-  </div>
-
-  <!-- ===== ABOUT ===== -->
-  <section class="about" id="about">
-    <div class="reveal"><p class="mono">[01] — ABOUT</p></div>
-    <div class="reveal">
-      <h2>Three roles, one thread: practical systems for people who are usually left out.</h2>
-      <p>I started with networks and power — as a network engineer at an ISP and a project electrician with MSF Holland. In 2020 I co-founded Tech-Aid Engineering Consulting Group and kept projects moving through years of regional instability.</p>
-      <p>Today I'm completing an MSc in Entrepreneurship and Business Development at Leeds Beckett, and building toward my long-term goal: an Earned Wage Access platform for workers across Asia.</p>
-    </div>
-  </section>
-
-  <div class="roles">
-    <div class="role reveal" tabindex="0">
-      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="6" rx="1"/><rect x="2" y="15" width="20" height="6" rx="1"/><path d="M6 6h.01M6 18h.01M12 9v6"/></svg>
-      <h3>Engineer</h3>
-      <p>Network design, structured cabling, VOIP/PBX, MikroTik and Huawei, server hardware and rack builds.</p>
-      <div class="more">ISP network engineering at Protocol Technologies and field electrical work with MSF Holland.</div>
-    </div>
-    <div class="role reveal" tabindex="0">
-      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
-      <h3>Founder</h3>
-      <p>Co-founded Tech-Aid in Kachin State: clients, crews, budgets and delivery across 40+ projects.</p>
-      <div class="more">2020–2024. Also an Executive Committee member at KASH, the Kachin Enterprise Association.</div>
-    </div>
-    <div class="role reveal" tabindex="0">
-      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
-      <h3>Entrepreneur</h3>
-      <p>Designing ventures in fintech and hiring — from whitepaper and regulation to working prototype.</p>
-      <div class="more">WageFlow Thailand (Earned Wage Access) and LAMP (visa-matched hiring for UK SMEs).</div>
-    </div>
+    <div class="stat"><div class="n"><span data-count="40">40</span>+</div><div class="l">Infrastructure projects delivered</div></div>
+    <div class="stat"><div class="n"><span data-count="4">4</span> yrs</div><div class="l">Co-founder of Tech-Aid</div></div>
+    <div class="stat"><div class="n">CCNA</div><div class="l">Plus MTCNA, CompTIA A+, NRSWA</div></div>
+    <div class="stat"><div class="n"><span data-count="3">3</span></div><div class="l">Languages: English, Burmese, Japanese</div></div>
   </div>
 </div>
 
-<!-- ===== WORK (hover a row to see its photo) ===== -->
-<section class="work" id="work">
+<!-- ===== ABOUT ===== -->
+<section id="about">
   <div class="wrap">
-    <p class="mono reveal">[02] — SELECTED WORK</p>
-    <h2 class="reveal">Projects &amp; ventures</h2>
-    <div class="filters reveal" role="group" aria-label="Filter projects">
-      <button class="on" data-f="all">All</button>
-      <button data-f="venture">Ventures</button>
-      <button data-f="engineering">Engineering</button>
-      <button data-f="community">Community</button>
+    <div class="about">
+      <p class="label reveal"><b>01</b> About</p>
+      <div class="reveal">
+        <h2>Three roles, one thread: practical systems for people who are usually left out.</h2>
+        <p>I started with networks and power — as a network engineer at an ISP and a project electrician with MSF Holland. In 2020 I co-founded Tech-Aid Engineering Consulting Group and kept projects moving through years of regional instability.</p>
+        <p>Today I'm completing an MSc in Entrepreneurship and Business Development at Leeds Beckett, and building toward my long-term goal: an Earned Wage Access platform for workers across Asia.</p>
+      </div>
+    </div>
+    <div class="roles">
+      <div class="role reveal"><span class="num">01</span><h3>Engineer</h3><p>Network design, structured cabling, VOIP/PBX, MikroTik and Huawei, server hardware and rack builds.</p></div>
+      <div class="role reveal"><span class="num">02</span><h3>Founder</h3><p>Co-founded Tech-Aid in Kachin State and led clients, crews, budgets and delivery across 40+ projects.</p></div>
+      <div class="role reveal"><span class="num">03</span><h3>Entrepreneur</h3><p>Designing ventures in fintech and hiring — from whitepaper and regulation to working prototype.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORK ===== -->
+<section class="work rule" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label reveal"><b>02</b> Selected work</p><h2 class="reveal">Experience &amp; ventures</h2></div>
+      <div class="filters reveal" role="group" aria-label="Filter work">
+        <button class="on" data-f="all">All</button>
+        <button data-f="venture">Ventures</button>
+        <button data-f="engineering">Engineering</button>
+        <button data-f="community">Community</button>
+      </div>
     </div>
 
-    <!-- To add a project: copy one <article> block. data-img = its photo, data-cat = filter group -->
+    <!-- To add an item: copy one <article> block. data-img = optional photo, data-cat = filter group -->
     <article class="proj reveal" data-cat="engineering venture" data-img="images/tech-aid.jpg">
-      <div class="meta"><p class="tag">FOUNDER</p><p class="when">2020 – 2024 · Myitkyina, Kachin State</p></div>
+      <div><p class="tag">Co-founder</p><p class="when">2020 – 2024 · Myitkyina, Kachin State</p></div>
       <div class="body">
         <h3>Tech-Aid Engineering Consulting Group</h3>
         <p>Co-founded and ran an engineering consultancy delivering 40+ infrastructure projects, keeping work going through regional instability after 2021.</p>
-        <p class="stack">Electrical · Networks · Project delivery</p>
-        <p style="margin:14px 0 0"><a class="ext" href="https://www.facebook.com/techaidecg/" target="_blank" rel="noopener">Tech-Aid on Facebook <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></p>
-        <div class="ph thumb" data-label="images/tech-aid.jpg"><img src="images/tech-aid.jpg" alt="Tech-Aid project" onerror="this.remove()"></div>
+        <p class="stack">Electrical · Networks · Water systems · Construction</p>
+        <div class="thumb"><img src="images/tech-aid.jpg" alt="" onerror="this.parentNode.remove()"></div>
       </div>
     </article>
     <article class="proj reveal" data-cat="venture" data-img="images/wageflow.jpg">
-      <div class="meta"><p class="tag">VENTURE · FINTECH</p><p class="when">Concept &amp; prototype</p></div>
+      <div><p class="tag">Venture · Fintech</p><p class="when">Concept &amp; prototype</p></div>
       <div class="body">
         <h3>WageFlow Thailand</h3>
-        <p>An Earned Wage Access platform for Myanmar migrant factory workers in Thailand. Full document suite: whitepaper, technical architecture, regulatory compliance and a prototype.</p>
+        <p>An Earned Wage Access platform for Myanmar migrant factory workers in Thailand, with whitepaper, technical architecture, regulatory compliance and a prototype.</p>
         <p class="stack">BOT/PSP licensing · PromptPay · Multi-language mobile</p>
-        <div class="ph thumb" data-label="images/wageflow.jpg"><img src="images/wageflow.jpg" alt="WageFlow prototype" onerror="this.remove()"></div>
+        <div class="thumb"><img src="images/wageflow.jpg" alt="" onerror="this.parentNode.remove()"></div>
       </div>
     </article>
     <article class="proj reveal" data-cat="venture" data-img="images/lamp.jpg">
-      <div class="meta"><p class="tag">VENTURE · HR TECH</p><p class="when">Leeds Beckett Startup Bootcamp</p></div>
+      <div><p class="tag">Venture · HR tech</p><p class="when">Leeds Beckett Startup Bootcamp</p></div>
       <div class="body">
         <h3>LAMP</h3>
-        <p>A visa-matched hiring platform connecting international graduates with UK SMEs that hold sponsor licences. Working prototype plus whitepapers, investor pitch pack and a Year 1 pilot plan.</p>
-        <p class="stack">AI skill-quiz verification · Google Sheets backend · Stripe · Admin panel</p>
-        <div class="ph thumb" data-label="images/lamp.jpg"><img src="images/lamp.jpg" alt="LAMP prototype" onerror="this.remove()"></div>
+        <p>A visa-matched hiring platform connecting international graduates with UK SMEs that hold sponsor licences. Working prototype, whitepapers, investor pitch pack and a Year 1 pilot plan.</p>
+        <p class="stack">AI skill verification · Google Sheets backend · Stripe · Admin panel</p>
+        <div class="thumb"><img src="images/lamp.jpg" alt="" onerror="this.parentNode.remove()"></div>
       </div>
     </article>
     <article class="proj reveal" data-cat="community" data-img="images/kachin-relief.jpg">
-      <div class="meta"><p class="tag">WEB · CHARITY</p><p class="when">In progress</p></div>
+      <div><p class="tag">Web · Charity</p><p class="when">In progress</p></div>
       <div class="body">
         <h3>The Kachin Relief Fund website</h3>
         <p>Redesigning the UK charity’s site so managers can post news and announcements without touching code.</p>
         <p class="stack">GitHub Pages</p>
-        <div class="ph thumb" data-label="images/kachin-relief.jpg"><img src="images/kachin-relief.jpg" alt="Kachin Relief Fund website" onerror="this.remove()"></div>
+        <div class="thumb"><img src="images/kachin-relief.jpg" alt="" onerror="this.parentNode.remove()"></div>
       </div>
     </article>
     <article class="proj reveal" data-cat="engineering" data-img="images/network.jpg">
-      <div class="meta"><p class="tag">ENGINEER</p><p class="when">Protocol Technologies (ISP)</p></div>
+      <div><p class="tag">Network engineering</p><p class="when">Protocol Technologies (ISP)</p></div>
       <div class="body">
         <h3>Senior Assistant Network Engineer</h3>
         <p>Built and maintained ISP network infrastructure in Kachin State.</p>
         <p class="stack">MikroTik · Huawei · Fibre</p>
-        <div class="ph thumb" data-label="images/network.jpg"><img src="images/network.jpg" alt="Network installation" onerror="this.remove()"></div>
+        <div class="thumb"><img src="images/network.jpg" alt="" onerror="this.parentNode.remove()"></div>
       </div>
     </article>
     <article class="proj reveal" data-cat="engineering community" data-img="images/msf.jpg">
-      <div class="meta"><p class="tag">HUMANITARIAN</p><p class="when">MSF Holland · Kachin</p></div>
+      <div><p class="tag">Humanitarian</p><p class="when">MSF Holland · Kachin</p></div>
       <div class="body">
         <h3>Project Electrician</h3>
         <p>Electrical installation and maintenance for Médecins Sans Frontières field operations.</p>
         <p class="stack">Electrical systems · Field operations</p>
-        <div class="ph thumb" data-label="images/msf.jpg"><img src="images/msf.jpg" alt="MSF field work" onerror="this.remove()"></div>
+        <div class="thumb"><img src="images/msf.jpg" alt="" onerror="this.parentNode.remove()"></div>
       </div>
     </article>
   </div>
 </section>
-<div id="preview" class="ph" aria-hidden="true"><img alt=""></div>
+<div id="preview" aria-hidden="true"><img alt=""></div>
 
 <!-- ===== PROJECTS (Tech-Aid case studies) ===== -->
 <section class="projects" id="projects">
   <div class="wrap">
     <div class="intro">
-      <div>
-        <p class="mono reveal">[03] — PROJECTS</p>
-        <h2 class="reveal">Tech-Aid in the field</h2>
-      </div>
+      <div><p class="label reveal"><b>03</b> Projects</p><h2 class="reveal">Tech-Aid in the field</h2></div>
       <div class="reveal">
         <p>Selected projects delivered by Tech-Aid Engineering Consulting Group across Myitkyina and Kachin State.</p>
         <div class="services"><span class="chip">Design</span><span class="chip">Cost estimation</span><span class="chip">Construction</span><span class="chip">M&amp;E services</span><span class="chip">Water systems</span></div>
@@ -451,77 +384,81 @@ footer{margin-top:112px;padding-top:28px;border-top:1px solid var(--line);displa
     </div>
 
     <div class="cases">
-      <!-- To add a project: copy one <article class="case"> block -->
+      <!-- To add a project: copy one <article class="case"> block. The photo hides itself until the file exists. -->
       <article class="case feature reveal">
-        <div class="ph" data-label="images/project-water.jpg"><span class="label">WATER · ICRC</span><img src="images/project-water.jpg" alt="Gravity-flow water pipeline works in NASA Village" onerror="this.remove()"></div>
+        <div class="img"><img src="images/project-water.jpg" alt="Gravity-flow water pipeline works in NASA Village" onerror="this.parentNode.remove()"></div>
         <div class="txt">
-          <p class="where">NASA VILLAGE, SADUNG TOWNSHIP · MAR – MAY 2024</p>
+          <p class="kind">Water · with ICRC</p>
           <h3>Gravity-flow water supply for a resettlement community</h3>
-          <p class="d">Delivered with the ICRC as part of its Durable Solution Project at the Sadung resettlement site. From route survey and intake-structure drawings to pipe laying and concrete works, completed in three months to bring clean water to the village.</p>
+          <p class="where">NASA Village, Sadung Township · March – May 2024</p>
+          <p class="d">Delivered with the ICRC as part of its Durable Solution Project at the Sadung resettlement site — from route survey and intake-structure drawings to pipe laying and concrete works, bringing clean water to the village in three months.</p>
           <ul class="facts">
-            <li><b>5,000 ft</b><span>pipeline</span></li>
-            <li><b>4,111 ft</b><span>above sea level</span></li>
-            <li><b>32</b><span>taps installed</span></li>
-            <li><b>3 months</b><span>start to finish</span></li>
+            <li><b>5,000 ft</b><span>Pipeline</span></li>
+            <li><b>4,111 ft</b><span>Above sea level</span></li>
+            <li><b>32</b><span>Taps installed</span></li>
+            <li><b>3 months</b><span>Start to finish</span></li>
           </ul>
-          <a class="ext" href="https://www.facebook.com/techaidecg/posts/pfbid0567Ayu3AwsSRz1kLYbMBuATrm3nX2Uts7rmFf4y7cF569ReEBEYW8CxUHFDYkGqel" target="_blank" rel="noopener">See the project post <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a class="link" href="https://www.facebook.com/techaidecg/posts/pfbid0567Ayu3AwsSRz1kLYbMBuATrm3nX2Uts7rmFf4y7cF569ReEBEYW8CxUHFDYkGqel" target="_blank" rel="noopener">See the project post <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
 
       <article class="case reveal">
-        <div class="ph" data-label="images/project-church.jpg"><span class="label">CONSTRUCTION</span><img src="images/project-church.jpg" alt="Christ The King Church construction in Myitkyina" onerror="this.remove()"></div>
+        <div class="img"><img src="images/project-church.jpg" alt="Christ The King Church construction in Myitkyina" onerror="this.parentNode.remove()"></div>
         <div class="txt">
-          <p class="where">RADA KAWNG (B), MYITKYINA</p>
+          <p class="kind">Construction</p>
           <h3>Christ The King Church</h3>
+          <p class="where">Rada Kawng (B), Myitkyina</p>
           <p class="d">Structural works for Hkristdu Hkawhkam Nawku Jawng, including concrete pouring and raising the roof columns.</p>
           <ul class="facts">
-            <li><b>52 × 120 ft</b><span>building</span></li>
-            <li><b>79 ft</b><span>bell tower</span></li>
-            <li><b>19 ft</b><span>roof slab</span></li>
+            <li><b>52 × 120 ft</b><span>Building</span></li>
+            <li><b>79 ft</b><span>Bell tower</span></li>
+            <li><b>19 ft</b><span>Roof slab</span></li>
           </ul>
         </div>
       </article>
 
       <article class="case reveal">
-        <div class="ph" data-label="images/project-steel-house.jpg"><span class="label">DESIGN &amp; BUILD</span><img src="images/project-steel-house.jpg" alt="Single-storey steel-structure house in Myitkyina" onerror="this.remove()"></div>
+        <div class="img"><img src="images/project-steel-house.jpg" alt="Single-storey steel-structure house in Myitkyina" onerror="this.parentNode.remove()"></div>
         <div class="txt">
-          <p class="where">HTI WAN WARD, MYITKYINA</p>
+          <p class="kind">Design &amp; build</p>
           <h3>Steel-structure family home</h3>
-          <p class="d">A modern single-storey house built on a steel frame, from design and cost estimate through to construction and M&amp;E.</p>
+          <p class="where">Hti Wan Ward, Myitkyina</p>
+          <p class="d">A modern single-storey house on a steel frame, from design and cost estimate through to construction and M&amp;E.</p>
           <ul class="facts">
-            <li><b>1-storey</b><span>steel frame</span></li>
-            <li><b>Full</b><span>design &amp; build</span></li>
+            <li><b>1-storey</b><span>Steel frame</span></li>
+            <li><b>End-to-end</b><span>Design &amp; build</span></li>
           </ul>
         </div>
       </article>
 
       <article class="case feature reveal">
-        <div class="ph" data-label="images/project-electrical.jpg"><span class="label">KNOWLEDGE SHARING</span><img src="images/project-electrical.jpg" alt="15 Common Electrical Problems series" onerror="this.remove()"></div>
+        <div class="img"><img src="images/project-electrical.jpg" alt="15 Common Electrical Problems series" onerror="this.parentNode.remove()"></div>
         <div class="txt">
-          <p class="where">TECH-AID FACEBOOK PAGE · 1.5K FOLLOWERS</p>
+          <p class="kind">Knowledge sharing</p>
           <h3>15 Common Electrical Problems</h3>
-          <p class="d">A public education series in Burmese explaining everyday electrical faults and how to stay safe — part of building trust with the community Tech-Aid serves.</p>
-          <a class="ext" href="https://www.facebook.com/techaidecg/" target="_blank" rel="noopener">Visit Tech-Aid on Facebook <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <p class="where">Tech-Aid Facebook page · 1.5K followers</p>
+          <p class="d">A public education series in Burmese explaining everyday electrical faults and how to stay safe — building trust with the community Tech-Aid serves.</p>
+          <a class="link" href="https://www.facebook.com/techaidecg/" target="_blank" rel="noopener">Visit Tech-Aid on Facebook <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ===== GALLERY (click a photo to enlarge) ===== -->
-<section class="gallery" id="gallery">
+<!-- ===== GALLERY (stays hidden until at least one photo is uploaded) ===== -->
+<section class="gallery rule" id="gallery" hidden>
   <div class="wrap">
-    <p class="mono reveal">[04] — GALLERY</p>
+    <p class="label reveal"><b>04</b> Gallery</p>
     <h2 class="reveal">On the ground</h2>
     <p class="sub reveal">Moments from projects, ventures and community work.</p>
     <div class="grid">
-      <figure class="big reveal" tabindex="0"><div class="ph" data-label="images/gallery-1.jpg"><img src="images/gallery-1.jpg" alt="Tech-Aid team on site" onerror="this.remove()"></div><figcaption>Tech-Aid team on site</figcaption></figure>
-      <figure class="reveal" tabindex="0"><div class="ph" data-label="images/gallery-2.jpg"><img src="images/gallery-2.jpg" alt="Network installation" onerror="this.remove()"></div><figcaption>Network installation</figcaption></figure>
-      <figure class="reveal" tabindex="0"><div class="ph" data-label="images/gallery-3.jpg"><img src="images/gallery-3.jpg" alt="Electrical works" onerror="this.remove()"></div><figcaption>Electrical works</figcaption></figure>
-      <figure class="wide reveal" tabindex="0"><div class="ph" data-label="images/gallery-4.jpg"><img src="images/gallery-4.jpg" alt="Leeds Beckett Startup Bootcamp" onerror="this.remove()"></div><figcaption>Leeds Beckett Startup Bootcamp</figcaption></figure>
-      <figure class="reveal" tabindex="0"><div class="ph" data-label="images/gallery-5.jpg"><img src="images/gallery-5.jpg" alt="KASH — Kachin Enterprise Association" onerror="this.remove()"></div><figcaption>KASH — Kachin Enterprise Association</figcaption></figure>
-      <figure class="reveal" tabindex="0"><div class="ph" data-label="images/gallery-6.jpg"><img src="images/gallery-6.jpg" alt="Kachin community, London" onerror="this.remove()"></div><figcaption>Kachin community, London</figcaption></figure>
-      <figure class="wide reveal" tabindex="0"><div class="ph" data-label="images/gallery-7.jpg"><img src="images/gallery-7.jpg" alt="London" onerror="this.remove()"></div><figcaption>London</figcaption></figure>
+      <figure class="big reveal" tabindex="0"><img src="images/gallery-1.jpg" alt="Tech-Aid team on site"><figcaption>Tech-Aid team on site</figcaption></figure>
+      <figure class="reveal" tabindex="0"><img src="images/gallery-2.jpg" alt="Network installation"><figcaption>Network installation</figcaption></figure>
+      <figure class="reveal" tabindex="0"><img src="images/gallery-3.jpg" alt="Electrical works"><figcaption>Electrical works</figcaption></figure>
+      <figure class="wide reveal" tabindex="0"><img src="images/gallery-4.jpg" alt="Leeds Beckett Startup Bootcamp"><figcaption>Leeds Beckett Startup Bootcamp</figcaption></figure>
+      <figure class="reveal" tabindex="0"><img src="images/gallery-5.jpg" alt="KASH — Kachin Enterprise Association"><figcaption>KASH — Kachin Enterprise Association</figcaption></figure>
+      <figure class="reveal" tabindex="0"><img src="images/gallery-6.jpg" alt="Kachin community, London"><figcaption>Kachin community, London</figcaption></figure>
+      <figure class="wide reveal" tabindex="0"><img src="images/gallery-7.jpg" alt="London"><figcaption>London</figcaption></figure>
     </div>
   </div>
 </section>
@@ -532,46 +469,38 @@ footer{margin-top:112px;padding-top:28px;border-top:1px solid var(--line);displa
 </div>
 
 <!-- ===== SKILLS ===== -->
-<div class="wrap">
-  <section class="skills" id="skills">
-    <div class="reveal"><p class="mono">[05] — SKILLS &amp; EDUCATION</p><h2>Toolkit</h2></div>
-    <div class="cols">
-      <div class="col reveal">
-        <h3>Certifications</h3>
-        <div class="chips"><span class="chip">CCNA</span><span class="chip">MTCNA</span><span class="chip">CompTIA A+</span><span class="chip">NRSWA Unit O1</span></div>
-      </div>
-      <div class="col reveal">
-        <h3>Technical</h3>
-        <div class="chips"><span class="chip">Copper &amp; fibre cabling</span><span class="chip">VOIP / PBX</span><span class="chip">MikroTik</span><span class="chip">Huawei</span><span class="chip">Servers &amp; racks</span><span class="chip">Python</span><span class="chip">Windows &amp; Linux</span></div>
-      </div>
-      <div class="col reveal">
-        <h3>Education</h3>
-        <ul>
-          <li>MSc Entrepreneurship &amp; Business Development — Leeds Beckett University, 2024–2026</li>
-          <li>BEng Electronic Engineering — GPA 4.4/5.0 (UK ENIC: RQF Level 6)</li>
-        </ul>
-      </div>
-      <div class="col reveal">
-        <h3>Community</h3>
-        <ul>
-          <li>Executive Committee — KASH (Kachin Enterprise Association)</li>
-          <li>Manager — The Kachin Relief Fund (UK)</li>
-          <li>Kachin National Organisation UK</li>
-        </ul>
-      </div>
+<section class="rule" id="skills">
+  <div class="wrap">
+    <div class="skills">
+      <div><p class="label reveal"><b>05</b> Skills &amp; education</p><h2 class="reveal">Toolkit</h2></div>
+      <dl class="reveal">
+        <div class="row"><dt>Certifications</dt><dd><div class="chips"><span class="chip">CCNA</span><span class="chip">MTCNA</span><span class="chip">CompTIA A+</span><span class="chip">NRSWA Unit O1</span></div></dd></div>
+        <div class="row"><dt>Technical</dt><dd><div class="chips"><span class="chip">Copper &amp; fibre cabling</span><span class="chip">VOIP / PBX</span><span class="chip">MikroTik</span><span class="chip">Huawei</span><span class="chip">Servers &amp; racks</span><span class="chip">Python</span><span class="chip">Windows &amp; Linux</span></div></dd></div>
+        <div class="row"><dt>Education</dt><dd><ul>
+          <li><strong>MSc Entrepreneurship &amp; Business Development</strong> — Leeds Beckett University, 2024–2026</li>
+          <li><strong>BEng Electronic Engineering</strong> — GPA 4.4/5.0 (UK ENIC: RQF Level 6)</li>
+        </ul></dd></div>
+        <div class="row"><dt>Community</dt><dd><ul>
+          <li><strong>Executive Committee</strong> — KASH (Kachin Enterprise Association)</li>
+          <li><strong>Manager</strong> — The Kachin Relief Fund (UK)</li>
+          <li><strong>Member</strong> — Kachin National Organisation UK</li>
+        </ul></dd></div>
+        <div class="row"><dt>Languages</dt><dd><ul><li>English · Burmese · Japanese</li></ul></dd></div>
+      </dl>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
 <!-- ===== CONTACT ===== -->
 <section class="contact" id="contact">
   <div class="wrap">
-    <p class="mono reveal">[06] — CONTACT</p>
+    <p class="label reveal"><b>06</b> Contact</p>
     <h2 class="reveal">Building in telecoms, fintech or ventures for underserved markets? Let's talk.</h2>
-    <p class="reveal" style="color:var(--soft);max-width:620px;margin:0">Open to roles in network and telecoms engineering, technical product and implementation in fintech, and partnerships across Southeast Asia.</p>
+    <p class="sub reveal">Open to roles in network and telecoms engineering, technical product and implementation in fintech, and partnerships across Southeast Asia.</p>
     <div class="ctas reveal">
       <a href="mailto:gumhkawngbrang@gmail.com" class="btn">gumhkawngbrang@gmail.com <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="https://www.linkedin.com/in/[YOUR-LINKEDIN]" class="btn ghost">LinkedIn</a>
+      <!-- LinkedIn: replace YOUR-LINKEDIN with your profile name, then delete the two comment marks around this line
+      <a href="https://www.linkedin.com/in/YOUR-LINKEDIN" class="btn ghost">LinkedIn</a> -->
       <a href="https://github.com/gumhkawngbrang" class="btn ghost">GitHub</a>
     </div>
     <footer>
@@ -589,85 +518,67 @@ footer{margin-top:112px;padding-top:28px;border-top:1px solid var(--line);displa
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canHover = matchMedia('(hover: hover)').matches;
 
-  // header, progress bar, back-to-top, active nav link
-  const hdr = document.getElementById('hdr'), bar = document.getElementById('progress'), topBtn = document.getElementById('top-btn');
-  const links = [...document.querySelectorAll('nav a')];
-  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+  // Gallery: show only photos that exist; hide the whole section if none do
+  const gallery = document.getElementById('gallery');
+  const gImgs = [...gallery.querySelectorAll('img')];
+  let pending = gImgs.length, shown = 0;
+  gImgs.forEach(img => {
+    const done = ok => { if (ok) shown++; else img.closest('figure').remove(); if (--pending === 0 && shown) { gallery.hidden = false; observe(gallery); } if (pending === 0 && !shown) document.getElementById('nav-gallery').remove(); };
+    if (img.complete) done(img.naturalWidth > 0); else { img.addEventListener('load', () => done(true)); img.addEventListener('error', () => done(false)); }
+  });
+
+  // header, back-to-top, active link
+  const hdr = document.getElementById('hdr'), topBtn = document.getElementById('top-btn');
   function onScroll(){
-    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
-    hdr.classList.toggle('scrolled', y > 20);
-    bar.style.width = (h > 0 ? y / h * 100 : 0) + '%';
-    topBtn.classList.toggle('show', y > 600);
+    hdr.classList.toggle('scrolled', scrollY > 20);
+    topBtn.classList.toggle('show', scrollY > 700);
+    const links = [...document.querySelectorAll('nav a')];
     let cur = -1;
-    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+    links.forEach((a, i) => { const s = document.querySelector(a.getAttribute('href')); if (s && !s.hidden && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
     links.forEach((a, i) => a.classList.toggle('active', i === cur));
   }
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
   topBtn.addEventListener('click', () => scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}));
 
-  // scroll reveal + counters
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      e.target.querySelectorAll('[data-count]').forEach(el => {
-        const end = +el.dataset.count, t0 = performance.now(), dur = reduce ? 0 : 1400;
-        (function tick(t){ const p = dur ? Math.min((t - t0) / dur, 1) : 1; el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
-      });
-      io.unobserve(e.target);
+  // reveal on scroll + count-up
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(el => {
+      if (reduce) return;
+      const end = +el.dataset.count, t0 = performance.now();
+      (function tick(t){ const p = Math.min((t - t0) / 1200, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
     });
-  }, {threshold:.15});
-  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+    io.unobserve(e.target);
+  }), {threshold:.12});
+  function observe(root){ root.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); }); if (root.classList && root.classList.contains('reveal')) io.observe(root); }
+  observe(document);
 
-  // live coordinate readout (engineering touch)
-  const co=document.getElementById('coords');
-  if (co && canHover) addEventListener('mousemove', e => { co.textContent = 'X ' + String(e.clientX).padStart(4,'0') + ' · Y ' + String(e.clientY + Math.round(scrollY)).padStart(4,'0'); }, {passive:true});
-
-  // portrait tilt on hover
-  const pr = document.getElementById('portrait');
-  if (canHover && !reduce) {
-    pr.addEventListener('mousemove', e => {
-      const r = pr.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      pr.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
-    });
-    pr.addEventListener('mouseleave', () => pr.style.transform = '');
-  }
-
-  // floating project preview that follows the cursor
+  // floating photo preview on work rows (only when the photo exists)
   const prev = document.getElementById('preview'), pimg = prev.querySelector('img');
   let tx = 0, ty = 0, cx = 0, cy = 0, raf;
-  function follow(){ cx += (tx - cx) * .15; cy += (ty - cy) * .15; prev.style.left = cx + 'px'; prev.style.top = cy + 'px'; raf = requestAnimationFrame(follow); }
-  if (canHover) {
-    document.querySelectorAll('.proj').forEach(p => {
-      p.addEventListener('mouseenter', e => {
-        prev.dataset.label = p.dataset.img;
-        pimg.style.display = ''; pimg.src = p.dataset.img;
-        pimg.onerror = () => pimg.style.display = 'none';
-        cx = tx = e.clientX + 200; cy = ty = e.clientY;
-        prev.classList.add('show'); cancelAnimationFrame(raf); follow();
-      });
-      p.addEventListener('mousemove', e => { tx = e.clientX + 200; ty = e.clientY; });
-      p.addEventListener('mouseleave', () => { prev.classList.remove('show'); cancelAnimationFrame(raf); });
-    });
-  }
+  const loop = () => { cx += (tx - cx) * .15; cy += (ty - cy) * .15; prev.style.left = cx + 'px'; prev.style.top = cy + 'px'; raf = requestAnimationFrame(loop); };
+  if (canHover) document.querySelectorAll('.proj').forEach(p => {
+    const probe = new Image(); let ok = false;
+    probe.onload = () => ok = true; probe.src = p.dataset.img;
+    p.addEventListener('mouseenter', e => { if (!ok) return; pimg.src = p.dataset.img; cx = tx = e.clientX + 190; cy = ty = e.clientY; prev.classList.add('show'); cancelAnimationFrame(raf); loop(); });
+    p.addEventListener('mousemove', e => { tx = e.clientX + 190; ty = e.clientY; });
+    p.addEventListener('mouseleave', () => { prev.classList.remove('show'); cancelAnimationFrame(raf); });
+  });
 
-  // project filters
+  // filters
   document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b));
-    const f = b.dataset.f;
-    document.querySelectorAll('.proj').forEach(p => p.classList.toggle('hide', f !== 'all' && !p.dataset.cat.split(' ').includes(f)));
+    document.querySelectorAll('.proj').forEach(p => p.classList.toggle('hide', b.dataset.f !== 'all' && !p.dataset.cat.split(' ').includes(b.dataset.f)));
   }));
 
-  // gallery lightbox
+  // lightbox
   const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
-  function openLb(fig){ const img = fig.querySelector('img'); if (!img) return; lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = fig.querySelector('figcaption').textContent; lb.classList.add('open'); lb.querySelector('button').focus(); }
-  function closeLb(){ lb.classList.remove('open'); }
-  document.querySelectorAll('.grid figure').forEach(f => {
-    f.addEventListener('click', () => openLb(f));
-    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(f); } });
-  });
-  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') closeLb(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  const openLb = f => { const img = f.querySelector('img'); lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = f.querySelector('figcaption').textContent; lb.classList.add('open'); lb.querySelector('button').focus(); };
+  gallery.addEventListener('click', e => { const f = e.target.closest('figure'); if (f) openLb(f); });
+  gallery.addEventListener('keydown', e => { const f = e.target.closest('figure'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLb(f); } });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') lb.classList.remove('open'); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 })();
 </script>
 </body>

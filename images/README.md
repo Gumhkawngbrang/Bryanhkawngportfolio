@@ -1,7 +1,7 @@
 # Photos
 
 Upload your photos into this folder using these exact file names (lower case, `.jpg`).
-Until a photo is uploaded, the site shows a grey box with the file name.
+Photo spaces stay hidden until the matching file is uploaded, so the site never shows empty boxes. The Gallery section (and its menu link) appears automatically once at least one gallery photo exists.
 
 | File name | Where it appears |
 |---|---|
