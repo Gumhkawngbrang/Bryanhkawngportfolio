@@ -1,6 +1,6 @@
 # Bryan Hkawng — Portfolio
 
-Personal portfolio website: engineer, founder and entrepreneur.
+Engineering portfolio — M&E technician, critical power and data centre operations.
 
 ## Editing
 - All content lives in `index.html`. Click it on GitHub, then the pencil icon, edit, and **Commit changes**.
